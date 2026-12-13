@@ -1,4 +1,4 @@
-=== Web3Press - Migrating to 3ook.com Decentralized Bookstore ===
+=== Web3Press - 3ook.com books for WordPress ===
 
 Contributors: likecoin,williamchong007,ckxpress
 Tags: web3, blockchain, publishing, decentralized, books, 3ook, bookstore
@@ -6,162 +6,85 @@ Donate link: https://github.com/sponsors/likecoin
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 4.0.0
+Stable tag: 5.0.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-FINAL LEGACY VERSION: Read-only maintenance version before 3ook.com transition. No new publishing features.
+Show 3ook.com books in your posts with referral links, and back up every post to the Internet Archive.
 
 == Description ==
 
-**FINAL LEGACY VERSION NOTICE**
+Web3Press connects your WordPress site to [3ook.com](https://3ook.com), the decentralized bookstore from the LikeCoin community, and helps you preserve what you publish.
 
-This is the **final version** of the Web3Press LikeCoin plugin before the transition to 3ook.com. Version 4.0.0 serves as a read-only legacy version.
+= 3ook.com Book block =
 
-**CURRENT STATUS (v4.0.0):**
-- Plugin is in **read-only legacy mode**
-- All NFT publishing and ISCN publishing functions have been **removed**
-- This is a **maintenance version only** - no new features will be added
-- Existing content display and management features remain functional
+Paste a 3ook.com store link into the **3ook.com Book** block, or use the `[3ook_book url="https://3ook.com/store/0x..."]` shortcode, to show the book's cover, title, author, description and price in your post. Details come from the book's store page and refresh daily; you can override any of them.
 
-**WHAT STILL WORKS (Legacy Features):**
-- Display control for existing LikeCoin buttons and NFT widgets
-- Update ISCN ID and Arweave ID for existing posts
-- Assign Liker ID to site or post (legacy functionality)
-- Internet Archive integration
-- Payment pointer functionality
+= Referral links =
 
-**LEGACY MAINTENANCE:**
-- All existing content and widgets remain fully functional
-- Portfolio access maintained at liker.land
-- Display settings and configurations preserved
-- No user action required for continued operation
+Set your 3ook.com @handle, and every book link carries your referral (`?from=@yourname`), so you earn affiliate commission on the sales your posts bring. Each author can set their own handle in their user profile; the site handle is used otherwise.
 
-= About the Future 3ook.com Version =
-The next major release will be a new 3ook.com plugin with:
-- Book collection displays from 3ook.com
-- Book recommendation features
-- Enhanced discovery and community tools
-- Full EVM blockchain integration
+= Publish to Internet Archive =
 
-= Important Notes =
-- **This v4.0.0 is maintenance-only** - no new blockchain publishing
-- Existing users can continue managing current content normally
-- Future 3ook.com features will be in a new major plugin version release
-- No migration action required from users at this time
+Add your Internet Archive S3 keys, and every post, page or other public post type you publish or update is saved to the Wayback Machine. The result shows in an Internet Archive column in your post lists.
+
+= Web Monetization =
+
+Add your wallet address to receive payments from visitors who use a [Web Monetization](https://webmonetization.org) provider.
+
+= Upgrading from 4.x =
+
+The LikeCoin button, the ISCN badge and the Writing NFT blocks are retired, because the like.co services behind them have shut down. Posts that still contain them show nothing in their place, so you don't need to edit old posts. Read the [Liker Land to 3ook.com migration guide](https://review.3ook.com/p/liker-land-3ookcom) for more.
 
 == Contribution ==
 
-LikeCoin is an open-source project. You are welcome to contribute to the plugin on [Github](https://github.com/likecoin/likecoin-wordpress) if you are a developer.
+Web3Press is open source. You are welcome to contribute on [GitHub](https://github.com/likecoin/likecoin-wordpress).
 
 == Installation ==
 
-Installing the Web3Press plugin is easy-peasy. It takes only a few steps, within one minute.
-
-Follow the below steps to install the Web3Press plugin:
-
-1. Go to the WordPress admin panel and log in ( For example, if your website is www.abc.com, the admin panel address is usually www.abc.com/wp-admin).
-2. Click on the menu on the left, go to "Plugin", and click "install plugin" on top.
-3. Search for "LikeCoin" and find the LikeCoin plugin, click "Install Now" and wait for the system to finish the job, then click "Activate".
-4. After installation, there will be a "LikeCoin" option in the menu. Congratulations, the installation is done!
-
-After installing the plugin, please [install Keplr](https://chrome.google.com/webstore/detail/keplr/dmkamcknogkgcdfhhbddcghachkejeap?hl=en), a crypto wallet Chrome extension for LikeCoin.  See the detail procedure of installing Keplr [here](https://docs.like.co/general-guides/wallet/keplr/how-to-install-keplr-extension).  The crypto wallet is necessary for you to publish and keep your Writing NFTs.
-
-= Configuring Web3Press plugin =
-
-You are ready to publish your post as Writing NFT after finishing the Keplr installation.  However, if you want to enjoy the like-to-earn feature further, you can also [register a Liker ID](https://docs.like.co/user-guide/liker-id/register-with-keplr).  After finishing Liker ID registration, follow the below configuration steps:
-
-1.  On the menu, select "Your LikeCoin button", then fill in your Liker ID in the Liker ID field.
-2.  Click "Confirm" to finish setting up your Writing NFT widget.  The widget will appear at the bottom of each post.
-
-Configure the LikeCoin button to appear anywhere in the articles - use the shortcode [likecoin] to display extra LikeCoin buttons.
-
-= More Information =
-
-To learn more, please visit [liker.land](https://liker.land) or [product documentation](https://docs.like.co)
+1. In your WordPress admin, go to Plugins > Add New Plugin and search for "Web3Press".
+2. Click Install Now, then Activate.
+3. Go to Web3Press > Plugin Setting to set your 3ook.com handle, Internet Archive keys and Web Monetization wallet address.
 
 == Frequently Asked Questions ==
 
-= What happened to NFT publishing features? =
+= Where do the book details come from? =
 
-NFT publishing and ISCN registration features have been **removed** as part of the migration to 3ook.com. These features will be replaced with new book publishing capabilities on the 3ook.com platform.
+3ook.com has no public API, so the plugin reads the Open Graph tags of the book's store page from your server and caches them for a day. If the page can't be read, the block shows a plain link to the book, or the details you filled in yourself.
 
-= Can I still manage my existing NFT content? =
+= Which @handle gets the referral? =
 
-Yes! You can still:
-- Control display settings for existing LikeCoin buttons and NFT widgets
-- Update ISCN ID and Arweave ID for your posts
-- Access your existing NFT collection at [liker.land](https://liker.land)
+The post author's 3ook.com handle, set in Users > Profile. If the author has none, the site handle from the plugin settings is used. You can turn referrals off in the settings.
 
-= What is 3ook.com? =
+= What happened to the LikeCoin button and Writing NFT widgets? =
 
-3ook.com is the next evolution of liker.land - a decentralized bookstore running on EVM blockchain. It focuses on book creation, discovery, and community building while maintaining the decentralized principles of its predecessor.
+They relied on like.co services that have been retired. Since 5.0 they are no longer shown. Existing Writing NFT blocks stay in your posts but render nothing, and the editor marks them as retired so you can remove them.
 
-= When will 3ook.com features be available? =
+= Does the plugin track visitors? =
 
-The migration is in progress. New 3ook.com widget integration will be rolled out gradually, allowing you to:
-- Display your book collections from 3ook.com
-- Recommend specific books to your readers
-- Benefit from enhanced discovery features
-
-= Will my existing content be affected? =
-
-No. Your existing posts, widgets, and content remain functional. The migration only affects publishing new NFTs - existing content display and management continue to work normally.
-
-= Do I need to do anything during the migration? =
-
-No action is required. The plugin will automatically transition to support 3ook.com features when they become available. You can continue using existing functionality normally.
-
-= How to check my LikeCoin balance? =
-
-Users can check their LikeCoin balance by:
-
-[Keplr wallet](https://app.gitbook.com/o/-LL4mdaUaSAFWedMLtcC/s/-LL4mdaVjNgL6A1--PV0-1972196547/general-guides/wallet/keplr "Keplr wallet")
-
-[Cosmostation wallet](https://docs.like.co/general-guides/wallet/cosmostation "Cosmostation wallet")
-
-[Liker Land mobile app](https://app.gitbook.com/o/-LL4mdaUaSAFWedMLtcC/s/-LL4mdaVjNgL6A1--PV0-1972196547/user-guide/liker-land/download "Liker Land mobile app")
-
-[dao.like.co](https://dao.like.co "dao.like.co")
-
-[Ledger](https://app.gitbook.com/o/-LL4mdaUaSAFWedMLtcC/s/-LL4mdaVjNgL6A1--PV0-1972196547/general-guides/wallet/hardware-wallet "Ledger")
-
-
-= How to register a Liker ID? =
-
-For users who are familiar with cryptocurrencies, you can [register a Liker ID by Keplr wallet](https://docs.like.co/user-guide/liker-id/register-with-keplr "register a Liker ID by Keplr wallet"), which you can have complete control of your wallet private key.
-However, an easier way to register a Liker ID without any crypto knowledge is to register via email/password or social accounts such as Google or Facebook.  [Read the guide here](https://docs.like.co/user-guide/liker-id/register "Read the guide here").
-
-= How to change LikeCoin to fiat currency? =
-
-Can change LIKE at [Osmosis DEX](https://osmosis.zone) to other coins such as ATOM first, then trade ATOM to other coins such stable coins (e.g., USDC、USDT、BUSD) that can then be changed to fiat currency on Centralized Exchanges such as Kraken or Binance.
-LikeCoin can be converted to other currencies in some other exchanges.  For details, please refer to [this guide](https://docs.like.co/general-guides/trade "this guide").
-
-= What is Civic Liker? =
-
-Civic Liker is a movement to reward good content and encourage openness.  You can become a Civic Liker by staking at least 5,000 LikeCoin to the [“Civic Liker” node](https://dao.like.co/validators/likevaloper1jxpfche2386a6m0kvfpj6xq9zlrjtuqwz2rnug) with a Liker ID tied to the staking wallet address.  The node takes 100% of the stake reward to let you distribute the reward to the creators you “like” via the LikeCoin button.
-For details, please [refer to this guide](https://docs.like.co/user-guide/civic-liker "refer to this guide").
-
-= How to earn a bonus from Creator's Fund? =
-
-Creators Fund will be distributed daily according to the claps via LikeCoin buttons by Likers.  You can add the LikeCoin button to your works by[ installing LikeCoin WordPress plugin](https://docs.like.co/user-guide/creator/wordpress " installing LikeCoin WordPress plugin").  Note that Civic Likers' claps have a much heavier weight for the fund distribution.
-
-= Possible to have a different Liker ID within the same WordPress site? =
-
-You can configure this function under the [Web3Press plugin setting](https://docs.like.co/user-guide/creator/wordpress "LikeCoin WordPress plugin setting").
-
-= LikeCoin button is not shown after I edited the other's post? =
-
-The post author's account must be linked to a Liker ID for the LikeCoin button to show in posts.  Please login to the LikeCoin plugin with the author's WordPress account once before editing with another editor account.  You can also use the "Site Liker ID" option to force all posts to use
-
-== Screenshots ==
-
-1. Writing NFT widget in a Post
-2. LikeCoin button in a Post
-3. Plugin Options
-4. Editor Blocks
+No. It sets no cookies and collects no visitor data. See the suggested privacy policy text under Settings > Privacy.
 
 == Changelog ==
+
+= 5.0.0 =
+
+**3ook.com**
+- New 3ook.com Book block and `[3ook_book]` shortcode, with details from the store page and author overrides.
+- Book links carry a `?from=@handle` referral: the author's handle, or the site's.
+- A 3ook.com @handle replaces the Liker ID, for the site and for each author.
+
+**Removed**
+- The LikeCoin button, its settings and the `[likecoin]` shortcode output.
+- The ISCN badge and the likecoin:* meta tags.
+- The Writing NFT Widget and Collect Button output; existing blocks render nothing.
+- The Liker ID pages and the editor sidebar.
+
+**Improved**
+- Publish to Internet Archive covers pages and all public post types, runs in the background, and records each result in a post list column.
+- Web Monetization uses the current `<link rel="monetization">` tag with a wallet address; $ payment pointers are converted.
+- Security: removed a REST route that let any logged-in user read ISCN data of any post.
+- No longer raises the timeout of every HTTP request on the site to 100 seconds.
+- Tested with WordPress 7.2. Requires WordPress 6.6 and PHP 7.4.
 
 = 4.0.0 =
 
@@ -609,4 +532,5 @@ The next major plugin version will be the 3ook.com version with new functionalit
 
 == Upgrade Notice ==
 
-Upgrade to use the newly designed LikeCoin Plugin Settings page, allowing simpler management of LikeButton across your site. Latest version fixes localization.
+= 5.0.0 =
+The retired LikeCoin button, ISCN badge and Writing NFT widgets are removed and no longer shown. Adds the 3ook.com Book block and referral links.

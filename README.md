@@ -6,24 +6,16 @@
 [![WordPress version tested](https://img.shields.io/wordpress/v/likecoin.svg)](https://wordpress.org/plugins/likecoin/)
 [![CI](https://github.com/likecoin/likecoin-wordpress/actions/workflows/ci.yml/badge.svg)](https://github.com/likecoin/likecoin-wordpress/actions/workflows/ci.yml)
 
-## Important Migration Notice
+## About
 
-**This plugin is transitioning from liker.land to 3ook.com** - the next evolution of decentralized bookstore technology.
+Web3Press 5.0 connects WordPress to [3ook.com](https://3ook.com), the decentralized bookstore that replaced Liker Land:
 
-### What's Changing:
-- **Read-Only State**: The plugin will enter read-only mode during the migration preparation
-- **No More NFT Publishing**: All publish to ISCN and NFT functions have been removed
-- **Widget Migration**: LikeCoin buttons and NFT widgets will migrate to 3ook.com widgets
-- **New Features**: Display book collections from 3ook.com or recommend specific books
+- **3ook.com Book block** and `[3ook_book url="..."]` shortcode: a book card built from the store page's Open Graph tags, cached for a day, with author overrides.
+- **Referral links:** book links carry `?from=@handle`, using the post author's 3ook.com handle or the site's.
+- **Publish to Internet Archive** for every public post type, with the result shown in post lists.
+- **Web Monetization** with the `<link rel="monetization">` wallet address tag.
 
-### What Still Works:
-- Control display settings for LikeCoin buttons and NFT widgets
-- Update ISCN ID and Arweave ID for posts
-- Assign Liker ID to site or post (will be removed in next version)
-- Internet Archive integration and payment pointer functions
-
-### About 3ook.com:
-3ook.com is a decentralized bookstore running on EVM blockchain - the next evolution of liker.land. Like its predecessor, it focuses on empowering creators and building decentralized communities around content.
+The LikeCoin button, ISCN badge and Writing NFT blocks were removed in 5.0 because the like.co services behind them are retired. Existing Writing NFT blocks render nothing.
 
 ## Development Setup
 
