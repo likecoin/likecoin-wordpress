@@ -28,14 +28,11 @@ function WebMonetizationSetting( _, ref ) {
 	}, [ DBPaymentPointer ] );
 	const paymentPointerRef = useRef();
 	async function confirmHandler() {
-		if ( ! showWebMonetization ) {
-			return;
-		}
-		try {
-			postPaymentPointer( paymentPointerRef.current.value ); // change global state & DB
-		} catch ( error ) {
-			console.error( error ); // eslint-disable-line no-console
-		}
+		// Saving an empty value turns Web Monetization off.
+		const value = showWebMonetization
+			? paymentPointerRef.current.value
+			: '';
+		await postPaymentPointer( value ); // change global state & DB
 	}
 	useImperativeHandle( ref, () => ( {
 		submit: confirmHandler,
@@ -57,22 +54,26 @@ function WebMonetizationSetting( _, ref ) {
 					<tr>
 						<th scope="row">
 							<label htmlFor="site_payment_pointer">
-								{ __( 'Payment pointer', 'likecoin' ) }
+								{ __( 'Wallet address', 'likecoin' ) }
 							</label>
 						</th>
 						<td>
 							<input
 								type="text"
-								placeholder="$wallet.example.com/alice"
+								id="site_payment_pointer"
+								placeholder="https://wallet.example.com/alice"
 								defaultValue={ DBPaymentPointer }
 								ref={ paymentPointerRef }
 							/>{ ' ' }
 							<a
 								rel="noopener noreferrer"
 								target="_blank"
-								href="https://webmonetization.org/docs/ilp-wallets/"
+								href="https://webmonetization.org/developers/get-started"
 							>
-								{ __( 'What is payment pointer?', 'likecoin' ) }
+								{ __(
+									'How do I get a wallet address?',
+									'likecoin'
+								) }
 							</a>
 						</td>
 					</tr>

@@ -119,8 +119,17 @@ class LikeCoin_Restful_View {
 			// phpcs:enable WordPress.WP.I18n.NonSingularStringLiteralDomain
 		}
 
-		$payment_pointer = sanitize_text_field( $params['paymentPointer'] );
-		$monetization_options[ LC_OPTION_SITE_MONETIZATION_PAYMENT_POINTER ] = $payment_pointer;
+		if ( ! is_array( $monetization_options ) ) {
+			$monetization_options = array();
+		}
+		$raw_value      = sanitize_text_field( $params['paymentPointer'] );
+		$wallet_address = LikeCoin_Public_Utils::normalize_wallet_address( $raw_value );
+		if ( '' !== $raw_value && '' === $wallet_address ) {
+			// phpcs:disable WordPress.WP.I18n.NonSingularStringLiteralDomain
+			return new WP_Error( 'invalid_wallet_address', __( 'Enter a wallet address such as https://wallet.example.com/alice', LC_PLUGIN_SLUG ), array( 'status' => 400 ) );
+			// phpcs:enable WordPress.WP.I18n.NonSingularStringLiteralDomain
+		}
+		$monetization_options[ LC_OPTION_SITE_MONETIZATION_PAYMENT_POINTER ] = $wallet_address;
 		update_option( LC_MONETIZATION_OPTION_NAME, $monetization_options );
 		$monetization_options = get_option( LC_MONETIZATION_OPTION_NAME );
 		$result['code']       = 200;

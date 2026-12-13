@@ -7,11 +7,13 @@ import SettingNotice from '../components/SettingNotice';
 
 function SettingsPage() {
 	const [ savedSuccessful, setSavedSuccessful ] = useState( false );
+	const [ errorMessage, setErrorMessage ] = useState( '' );
 	const publishSettingRef = useRef();
 	const webMonetizationSettingRef = useRef();
 
 	const confirmHandler = useCallback( async ( e ) => {
 		setSavedSuccessful( false );
+		setErrorMessage( '' );
 		e.preventDefault();
 		try {
 			await Promise.all( [
@@ -21,14 +23,18 @@ function SettingsPage() {
 			setSavedSuccessful( true );
 			window.scrollTo( { top: 0, behavior: 'smooth' } );
 		} catch ( error ) {
-			// eslint-disable-next-line no-console
-			console.error( error );
+			setErrorMessage(
+				( error && error.message ) ||
+					__( 'Settings could not be saved.', 'likecoin' )
+			);
+			window.scrollTo( { top: 0, behavior: 'smooth' } );
 		}
 	}, [] );
 
 	const handleNoticeDismiss = useCallback( ( e ) => {
 		e.preventDefault();
 		setSavedSuccessful( false );
+		setErrorMessage( '' );
 	}, [] );
 	return (
 		<form className="likecoin" onSubmit={ confirmHandler }>
@@ -36,6 +42,13 @@ function SettingsPage() {
 				<SettingNotice
 					text={ __( 'Settings Saved', 'likecoin' ) }
 					className="notice-success"
+					handleNoticeDismiss={ handleNoticeDismiss }
+				/>
+			) }
+			{ errorMessage && (
+				<SettingNotice
+					text={ errorMessage }
+					className="notice-error"
 					handleNoticeDismiss={ handleNoticeDismiss }
 				/>
 			) }

@@ -283,6 +283,8 @@ final class LikeCoin_Loader {
 			delete_metadata( 'post', 0, $meta_key, '', true );
 		}
 
+		wp_unschedule_hook( 'likecoin_internet_archive_save' );
+
 		// Clean up all options.
 		delete_option( LC_BUTTON_OPTION_NAME );
 		delete_option( LC_PUBLISH_OPTION_NAME );

@@ -33,15 +33,44 @@ if ( ! defined( 'ABSPATH' ) ) {
 class LikeCoin_Public_Utils {
 
 	/**
-	 * Add web monetization header if payment pointer is set
+	 * Turn a Web Monetization wallet address or legacy payment pointer into a URL
+	 *
+	 * A payment pointer such as $wallet.example.com/alice is shorthand for
+	 * https://wallet.example.com/alice, which is the wallet address form the
+	 * current Web Monetization link element expects.
+	 *
+	 * @since 5.0.0
+	 * @param string $value Wallet address or payment pointer.
+	 * @return string Wallet address URL, or an empty string if it is not valid.
+	 */
+	public static function normalize_wallet_address( $value ) {
+		$value = trim( (string) $value );
+		if ( '' === $value ) {
+			return '';
+		}
+		if ( '$' === substr( $value, 0, 1 ) ) {
+			$value = 'https://' . substr( $value, 1 );
+		} elseif ( ! preg_match( '#^https?://#i', $value ) ) {
+			$value = 'https://' . $value;
+		}
+		$value = esc_url_raw( $value, array( 'https' ) );
+		return wp_http_validate_url( $value ) ? $value : '';
+	}
+
+	/**
+	 * Add the Web Monetization link element if a wallet address is set
 	 *
 	 * @since 4.0.0
 	 * @return void
 	 */
 	public static function add_web_monetization_header() {
 		$option = get_option( LC_MONETIZATION_OPTION_NAME );
-		if ( isset( $option[ LC_OPTION_SITE_MONETIZATION_PAYMENT_POINTER ] ) && ! empty( $option[ LC_OPTION_SITE_MONETIZATION_PAYMENT_POINTER ] ) ) {
-			echo '<meta name="monetization" content="' . esc_attr( $option[ LC_OPTION_SITE_MONETIZATION_PAYMENT_POINTER ] ) . '">';
+		if ( empty( $option[ LC_OPTION_SITE_MONETIZATION_PAYMENT_POINTER ] ) ) {
+			return;
+		}
+		$wallet_address = self::normalize_wallet_address( $option[ LC_OPTION_SITE_MONETIZATION_PAYMENT_POINTER ] );
+		if ( $wallet_address ) {
+			echo '<link rel="monetization" href="' . esc_url( $wallet_address ) . '" />' . "\n";
 		}
 	}
 
