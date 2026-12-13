@@ -1,39 +1,24 @@
 /**
- * Registers a new block provided a unique name and an object defining its behavior.
+ * Retired LikeCoin block.
  *
- * @see https://developer.wordpress.org/block-editor/reference-guides/block-api/block-registration/
+ * The block is kept registered so that posts containing it still open
+ * without a validation error. It saves nothing and is rendered on the server
+ * as an empty string, so the iframe stored in older posts is never shown.
  */
 import { registerBlockType } from '@wordpress/blocks';
 
-/**
- * Lets webpack process CSS, SASS or SCSS files referenced in JavaScript files.
- * All files containing `style` keyword are bundled together. The code used
- * gets applied both to the front of your site and to the editor.
- *
- * @see https://www.npmjs.com/package/@wordpress/scripts#using-css
- */
-import './style.scss';
-
-/**
- * Internal dependencies
- */
 import Edit from './edit';
-import save from './save';
+import deprecatedSave from './deprecated-save';
 import metadata from './block.json';
 
-/**
- * Every block starts by registering a new block type definition.
- *
- * @see https://developer.wordpress.org/block-editor/reference-guides/block-api/block-registration/
- */
 registerBlockType(metadata.name, {
-  /**
-   * @see ./edit.js
-   */
   edit: Edit,
-
-  /**
-   * @see ./save.js
-   */
-  save,
+  save: () => null,
+  deprecated: [
+    {
+      attributes: metadata.attributes,
+      supports: { align: true, html: false },
+      save: deprecatedSave,
+    },
+  ],
 });

@@ -58,7 +58,6 @@ class LikeCoin_Public {
 	 * @return void
 	 */
 	private function load_dependencies() {
-		require_once LC_DIR . 'public/class-likecoin-button.php';
 		require_once LC_DIR . 'public/class-likecoin-public-utils.php';
 	}
 
@@ -69,43 +68,9 @@ class LikeCoin_Public {
 	 * @return void
 	 */
 	private function define_hooks() {
-		add_filter( 'the_content', array( $this, 'content_filter' ) );
 		add_action( 'wp_head', array( 'LikeCoin_Public_Utils', 'add_web_monetization_header' ) );
-		add_action( 'wp_head', array( 'LikeCoin_Button', 'add_likecoin_meta_header' ) );
-		add_shortcode( 'likecoin', array( 'LikeCoin_Button', 'likecoin_shortcode' ) );
-		add_filter( 'http_request_timeout', array( $this, 'extend_timeout' ) );
-	}
-
-	/**
-	 * Add LikeCoin Content Filter
-	 *
-	 * @since 4.0.0
-	 * @param string $content The original post content.
-	 * @return string
-	 */
-	public function content_filter( $content ) {
-		global $post;
-
-		if ( ! isset( $post ) ) {
-			return $content;
-		}
-
-		if ( is_singular() && in_the_loop() && is_main_query() ) {
-			if ( ! empty( $post->post_password ) ) {
-				return $content;
-			}
-			$content = $content . LikeCoin_Button::add_likebutton() . LikeCoin_Public_Utils::add_iscn_badge( $post );
-		}
-		return $content;
-	}
-
-	/**
-	 * Extend HTTP request waiting time
-	 *
-	 * @since 4.0.0
-	 * @return int
-	 */
-	public function extend_timeout() {
-		return 100; // Default is 5.
+		// The LikeCoin button is retired. Keep the shortcode registered so that
+		// existing [likecoin] shortcodes render nothing instead of raw text.
+		add_shortcode( 'likecoin', array( 'LikeCoin_Public_Utils', 'legacy_shortcode' ) );
 	}
 }

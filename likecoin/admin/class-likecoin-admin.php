@@ -68,13 +68,10 @@ class LikeCoin_Admin {
 	 * @return void
 	 */
 	private function load_dependencies() {
-		require_once __DIR__ . '/class-likecoin-error.php';
-		require_once __DIR__ . '/class-likecoin-ajax.php';
 		require_once __DIR__ . '/class-likecoin-restful.php';
 		require_once __DIR__ . '/class-likecoin-restful-view.php';
 		require_once __DIR__ . '/class-likecoin-admin-view.php';
 		require_once __DIR__ . '/class-likecoin-admin-utils.php';
-		require_once __DIR__ . '/class-likecoin-post.php';
 	}
 
 	/**
@@ -87,10 +84,6 @@ class LikeCoin_Admin {
 		add_action( 'admin_menu', array( 'LikeCoin_Admin_View', 'display_admin_pages' ) );
 		add_action( 'admin_init', array( $this, 'admin_init' ) );
 		add_filter( 'plugin_action_links_' . $this->plugin_basename, array( 'LikeCoin_Admin_Utils', 'modify_plugin_action_links' ) );
-		add_action( 'save_post_post', array( 'LikeCoin_Post', 'save_postdata' ) );
-		add_action( 'save_post_page', array( 'LikeCoin_Post', 'save_postdata' ) );
-		add_action( 'enqueue_block_editor_assets', array( 'LikeCoin_Admin_Utils', 'load_editor_scripts' ) );
-		add_action( 'admin_notices', array( 'LikeCoin_Error', 'show_admin_errors' ) );
 		add_action( 'admin_notices', array( 'LikeCoin_Admin_View', 'show_admin_welcome' ) );
 	}
 
@@ -115,41 +108,14 @@ class LikeCoin_Admin {
 			return;
 		}
 		// phpcs:disable WordPress.WP.I18n.NonSingularStringLiteralDomain
-		$content = sprintf(
-			/* translators: %s is the policy url, e.g. https://like.co/in/policies/privacy */
-			__(
-				'When you use the LikeCoin embed, we automatically collect basic visitor informations,
-			e.g. IP address, user agent, etc. These kind of information might be used as analytics purpose.
-			For the purpose of applying personal site preferences, We might also identify a registered 
-			Liker ID owner by the use of cookie.
-			More details can be found in like.co privacy policy <a href="%s" target="_blank">here</a>.',
-				LC_PLUGIN_SLUG
-			),
-			'https://like.co/in/policies/privacy'
+		$content = __(
+			'This plugin does not collect data from visitors or set cookies. If you turn on Publish to Internet Archive, the address of each post you publish is sent to the Internet Archive (web.archive.org) so that it can save a copy. If you turn on Web Monetization, a link to your wallet address is added to every page, and visitors with a Web Monetization provider may send payments to it.',
+			LC_PLUGIN_SLUG
 		);
 		// phpcs:enable WordPress.WP.I18n.NonSingularStringLiteralDomain
 		wp_add_privacy_policy_content(
 			LC_PLUGIN_NAME,
 			wp_kses_post( wpautop( $content, false ) )
 		);
-	}
-
-	/**
-	 * Check if it's block editor or not
-	 *
-	 * @since 4.0.0
-	 * @return bool
-	 */
-	public static function is_block_editor() {
-		if ( function_exists( 'get_current_screen' ) ) {
-			$screen = get_current_screen();
-			if ( $screen && $screen->is_block_editor() ) {
-				return true;
-			}
-			if ( function_exists( 'is_gutenberg_page' ) ) {
-				return is_gutenberg_page();
-			}
-		}
-		return false;
 	}
 }

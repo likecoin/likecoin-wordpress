@@ -46,60 +46,15 @@ class LikeCoin_Public_Utils {
 	}
 
 	/**
-	 * Add ISCN badge for a post if ISCN exists (legacy format)
+	 * Handle the retired [likecoin] shortcode
 	 *
-	 * @since 4.0.0
-	 * @param WP_Post $post Post object.
-	 * @return string ISCN badge HTML or empty string.
+	 * The LikeCoin button was retired in 5.0. The shortcode stays registered so
+	 * that posts which still contain it show nothing instead of the raw tag.
+	 *
+	 * @since 5.0.0
+	 * @return string Always an empty string.
 	 */
-	public static function add_iscn_badge( $post ) {
-		$post_id = $post->ID;
-		$option  = get_option( LC_PUBLISH_OPTION_NAME );
-
-		$is_dark_badge   = 0;
-		$show_iscn_badge = false;
-
-		if ( isset( $option[ LC_OPTION_ISCN_BADGE_STYLE_OPTION ] ) ) {
-			$iscn_badge_style_option = $option[ LC_OPTION_ISCN_BADGE_STYLE_OPTION ];
-			switch ( $iscn_badge_style_option ) {
-				case 'dark':
-					$show_iscn_badge = true;
-					$is_dark_badge   = 1;
-					break;
-				case 'light':
-					$show_iscn_badge = true;
-					break;
-				case 'none':
-					break;
-			}
-		}
-
-		if ( $show_iscn_badge ) {
-			$iscn_testnet_info   = get_post_meta( $post_id, LC_ISCN_DEV_INFO, true );
-			$iscn_mainnet_info   = get_post_meta( $post_id, LC_ISCN_INFO, true );
-			$iscn_hash           = null;
-			$iscn_view_page_url  = null;
-			$iscn_badge_endpoint = null;
-			if ( $iscn_mainnet_info ) {
-				$iscn_hash           = $iscn_mainnet_info['iscn_hash'];
-				$iscn_id             = $iscn_mainnet_info['iscn_id'];
-				$iscn_view_page_url  = 'https://app.' . LC_LIKE_CO_HOST . '/view/' . rawurlencode( $iscn_id );
-				$iscn_badge_endpoint = 'https://static.like.co/badge/iscn/';
-			} elseif ( $iscn_testnet_info ) {
-				$iscn_hash           = $iscn_testnet_info['iscn_hash'];
-				$iscn_view_page_url  = 'https://like.co/in/tx/iscn/dev/' . $iscn_hash;
-				$iscn_badge_endpoint = 'https://static.like.co/badge/iscn/dev/';
-			}
-			$widget_code = '';
-			if ( strlen( $iscn_hash ) > 0 ) {
-				$widget_code = '<figure class="likecoin-iscn-badge">' .
-				'<a href="' . $iscn_view_page_url . '" target="_blank" rel="noopener">' .
-				'<img ' .
-				'src="' . $iscn_badge_endpoint . $iscn_hash . '.svg?dark=' . $is_dark_badge . '"' .
-				'width="164" height="36"></a></figure>';
-			}
-			return $widget_code;
-		}
+	public static function legacy_shortcode() {
 		return '';
 	}
 }

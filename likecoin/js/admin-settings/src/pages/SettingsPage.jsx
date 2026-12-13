@@ -1,14 +1,12 @@
 import { __ } from '@wordpress/i18n';
 import { useRef, useState, useCallback } from 'react';
-import AdvancedWidgetSetting from '../components/AdvancedWidgetSetting';
 import PublishSetting from '../components/PublishSetting';
 import WebMonetizationSetting from '../components/WebMonetization/WebMonetizationSetting';
 import SubmitButton from '../components/SubmitButton';
 import SettingNotice from '../components/SettingNotice';
 
-function AdvancedSettingPage() {
+function SettingsPage() {
   const [savedSuccessful, setSavedSuccessful] = useState(false);
-  const widgetSettingRef = useRef();
   const publishSettingRef = useRef();
   const webMonetizationSettingRef = useRef();
 
@@ -17,7 +15,6 @@ function AdvancedSettingPage() {
     e.preventDefault();
     try {
       await Promise.all([
-        widgetSettingRef.current.submit(),
         publishSettingRef.current.submit(),
         webMonetizationSettingRef.current.submit(),
       ]);
@@ -42,8 +39,6 @@ function AdvancedSettingPage() {
           handleNoticeDismiss={handleNoticeDismiss}
         />
       )}
-      <AdvancedWidgetSetting ref={widgetSettingRef} />
-      <hr />
       <PublishSetting ref={publishSettingRef} />
       <hr />
       <WebMonetizationSetting ref={webMonetizationSettingRef} />
@@ -52,4 +47,4 @@ function AdvancedSettingPage() {
   );
 }
 
-export default AdvancedSettingPage;
+export default SettingsPage;

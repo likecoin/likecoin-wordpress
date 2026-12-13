@@ -35,11 +35,26 @@ class LikeCoin_Blocks {
 	/**
 	 * Register Gutenberg blocks
 	 *
+	 * The two Writing NFT blocks are retired. They stay registered as dynamic
+	 * blocks that render nothing, so the button.like.co iframes saved in older
+	 * posts are no longer output.
+	 *
 	 * @since 4.0.0
 	 * @return void
 	 */
 	public static function init() {
-		register_block_type( LC_DIR . 'assets/blocks/nft-widget' );
-		register_block_type( LC_DIR . 'assets/blocks/nft-collect-button' );
+		$legacy_args = array( 'render_callback' => array( __CLASS__, 'render_retired_block' ) );
+		register_block_type( LC_DIR . 'assets/blocks/nft-widget', $legacy_args );
+		register_block_type( LC_DIR . 'assets/blocks/nft-collect-button', $legacy_args );
+	}
+
+	/**
+	 * Render callback for retired blocks
+	 *
+	 * @since 5.0.0
+	 * @return string Always an empty string.
+	 */
+	public static function render_retired_block() {
+		return '';
 	}
 }

@@ -110,9 +110,7 @@ final class LikeCoin_Loader {
 	private function load_dependencies() {
 		// Load core constants and utilities that are needed everywhere.
 		require_once $this->plugin_path . 'includes/constant/options.php';
-		require_once $this->plugin_path . 'includes/class-likecoin-utils.php';
 		require_once $this->plugin_path . 'public/class-likecoin-public-utils.php';
-		require_once $this->plugin_path . 'public/class-likecoin-button.php';
 		require_once $this->plugin_path . 'includes/class-likecoin-public.php';
 		require_once $this->plugin_path . 'blocks/class-likecoin-blocks.php';
 
@@ -120,7 +118,6 @@ final class LikeCoin_Loader {
 		require_once $this->plugin_path . 'admin/class-likecoin-internet-archive.php';
 
 		// Load classes needed by REST API.
-		require_once $this->plugin_path . 'admin/class-likecoin-post.php';
 		require_once $this->plugin_path . 'admin/class-likecoin-admin-utils.php';
 
 		// Load REST API classes - needed for both admin and frontend REST requests.
@@ -135,8 +132,6 @@ final class LikeCoin_Loader {
 	 * @return void
 	 */
 	private function load_admin_dependencies() {
-		require_once $this->plugin_path . 'admin/class-likecoin-error.php';
-		require_once $this->plugin_path . 'admin/class-likecoin-ajax.php';
 		require_once $this->plugin_path . 'admin/class-likecoin-admin-view.php';
 		require_once $this->plugin_path . 'admin/class-likecoin-admin.php';
 	}
@@ -223,20 +218,20 @@ final class LikeCoin_Loader {
 	 * @return void
 	 */
 	public function handle_init_and_upgrade() {
-		global $wpdb;
-		global $charset_collate;
 		$version = get_option( 'likecoin_plugin_version', LC_PLUGIN_VERSION );
-
-		// Init button display option to 'post'.
-		$button_option = get_option( LC_BUTTON_OPTION_NAME, array() );
-		if ( ! isset( $button_option[ LC_OPTION_BUTTON_DISPLAY_OPTION ] ) ) {
-			$button_option[ LC_OPTION_BUTTON_DISPLAY_OPTION ] = 'post';
-			update_option( LC_BUTTON_OPTION_NAME, $button_option );
-		}
 
 		if ( version_compare( $version, '1.1' ) < 0 ) {
 			delete_metadata( 'user', 0, 'lc_widget_option', '', true );
 			delete_metadata( 'user', 0, 'lc_widget_position', '', true );
+		}
+
+		if ( version_compare( $version, '5.0.0' ) < 0 ) {
+			// The ISCN badge setting was removed in 5.0.
+			$publish_option = get_option( LC_PUBLISH_OPTION_NAME );
+			if ( is_array( $publish_option ) && isset( $publish_option['iscn_badge_style_option'] ) ) {
+				unset( $publish_option['iscn_badge_style_option'] );
+				update_option( LC_PUBLISH_OPTION_NAME, $publish_option );
+			}
 		}
 
 		if ( version_compare( $version, LC_PLUGIN_VERSION ) < 0 ) {
@@ -273,9 +268,20 @@ final class LikeCoin_Loader {
 		delete_metadata( 'user', 0, 'lc_widget_option', '', true );
 		delete_metadata( 'user', 0, 'lc_widget_position', '', true );
 
-		// Clean up all post metadata.
-		delete_metadata( 'post', 0, 'lc_widget_option', '', true );
-		delete_metadata( 'post', 0, 'lc_widget_position', '', true );
+		// Clean up all post metadata, including data kept from legacy features.
+		$post_meta_keys = array(
+			'lc_widget_option',
+			'lc_widget_position',
+			'lc_iscn_info',
+			'lc_iscn_dev_info',
+			'lc_arweave_info',
+			'lc_matters_info',
+			'lc_matters_image_info',
+			'lc_internet_archive_info',
+		);
+		foreach ( $post_meta_keys as $meta_key ) {
+			delete_metadata( 'post', 0, $meta_key, '', true );
+		}
 
 		// Clean up all options.
 		delete_option( LC_BUTTON_OPTION_NAME );

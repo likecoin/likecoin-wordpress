@@ -12,7 +12,6 @@ const postPublishOptionsEndpoint = API_ENDPOINTS.SITE_PUBLISH;
 const INITIAL_STATE = {
   DBSiteInternetArchiveEnabled: false,
   DBSiteInternetArchiveAccessKey: '',
-  DBISCNBadgeStyleOption: 'none',
 };
 
 const actions = {
@@ -62,9 +61,6 @@ const resolvers = {
     try {
       const response = yield actions.getSitePublishOptions(getPublishOptionEndpoint);
       const sitePublishOptions = response.data;
-      if (!sitePublishOptions.iscn_badge_style_option) {
-        sitePublishOptions.iscn_badge_style_option = INITIAL_STATE.DBISCNBadgeStyleOption;
-      }
       return actions.setSitePublishOptions(sitePublishOptions);
     } catch (error) {
       return actions.setHTTPErrors(error.message);
@@ -76,14 +72,12 @@ const reducer = createReducer({
   [ACTION_TYPES.SITE_PUBLISH.SET_OPTIONS]: (state, action) => ({
     DBSiteInternetArchiveEnabled: action.options.lc_internet_archive_enabled,
     DBSiteInternetArchiveAccessKey: action.options.lc_internet_archive_access_key,
-    DBISCNBadgeStyleOption: action.options.iscn_badge_style_option,
   }),
   [ACTION_TYPES.SITE_PUBLISH.CHANGE_GLOBAL_STATE]: (state, action) => {
     // HACK: remove all undefined data to prevent unneeded overwrite
     const updateObject = JSON.parse(JSON.stringify({
       DBSiteInternetArchiveEnabled: action.data.siteInternetArchiveEnabled,
       DBSiteInternetArchiveAccessKey: action.data.siteInternetArchiveAccessKey,
-      DBISCNBadgeStyleOption: action.data.ISCNBadgeStyleOption,
     }));
     return {
       ...state,

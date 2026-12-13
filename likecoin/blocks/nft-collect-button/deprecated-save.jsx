@@ -9,9 +9,9 @@ import { __ } from '@wordpress/i18n';
 import PropTypes from 'prop-types';
 
 /**
- * The save function defines the way in which the different attributes should
- * be combined into the final markup, which is then serialized by the block
- * editor into `post_content`.
+ * Save function of plugin 4.x and earlier, kept only as a block deprecation
+ * so that posts which still contain the old iframe markup pass validation and
+ * are migrated to the empty markup of 5.0 when they are next saved.
  *
  * @see https://developer.wordpress.org/block-editor/reference-guides/block-api/block-edit-save/#save
  *
@@ -20,8 +20,6 @@ import PropTypes from 'prop-types';
 function save({ attributes }) {
   const {
     iscnId,
-    isShowCover,
-    isShowLikeBar,
     ctaButtonLabel,
   } = attributes;
   const query = {
@@ -30,17 +28,8 @@ function save({ attributes }) {
     cta_button_label: ctaButtonLabel,
     iscn_id: iscnId,
   };
-  const width = 360;
-  let height = 440;
-  if (!isShowCover) {
-    query.cover = '0';
-    height -= 260;
-  }
-  if (!isShowLikeBar) {
-    query.like_bar = '0';
-    height -= 60;
-  }
-  const aspectRatio = (width / height).toFixed(4);
+  const height = 40;
+  const width = 160;
   const querystring = new URLSearchParams(query).toString();
   const blockProps = useBlockProps.save();
   return (
@@ -50,8 +39,8 @@ function save({ attributes }) {
       <iframe
         title={__('NFT Widget', 'likecoin')}
         frameBorder="0"
-        style={{ aspectRatio, width: `${width}px` }}
-        src={`https://button.like.co/in/embed/iscn/button?${querystring}`}
+        style={{ height, width }}
+        src={`https://button.like.co/in/embed/nft/button?${querystring}`}
       />
       )}
     </figure>
@@ -61,8 +50,6 @@ function save({ attributes }) {
 save.propTypes = {
   attributes: PropTypes.shape({
     iscnId: PropTypes.string,
-    isShowCover: PropTypes.bool,
-    isShowLikeBar: PropTypes.bool,
     ctaButtonLabel: PropTypes.string,
   }).isRequired,
 };

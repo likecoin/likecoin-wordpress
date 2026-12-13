@@ -7,11 +7,11 @@ function Header() {
       <img src={Logo} alt={__('Web3Press logo', 'likecoin')} />
       <a
         className="lcp-admin-header__portfolio-button"
-        href="https://liker.land/dashboard"
+        href="https://3ook.com"
         rel="noopener noreferrer"
         target="_blank"
       >
-        {__('Your Portfolio (Legacy)', 'likecoin')}
+        {__('Visit 3ook.com', 'likecoin')}
         &nbsp;
         <span className="dashicons dashicons-external" />
       </a>
