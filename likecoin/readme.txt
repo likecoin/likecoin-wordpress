@@ -3,9 +3,9 @@
 Contributors: likecoin,williamchong007,ckxpress
 Tags: web3, blockchain, publishing, decentralized, books, 3ook, bookstore
 Donate link: https://github.com/sponsors/likecoin
-Requires at least: 5.3
-Tested up to: 6.8
-Requires PHP: 5.4
+Requires at least: 6.6
+Tested up to: 7.2
+Requires PHP: 7.4
 Stable tag: 4.0.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html

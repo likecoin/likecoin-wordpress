@@ -1,21 +1,19 @@
 import PropTypes from 'prop-types';
 
-function FormTable({ children }) {
-  return (
-    <table className="form-table" role="presentation">
-      <tbody>
-        {children}
-      </tbody>
-    </table>
-  );
+function FormTable( { children } ) {
+	return (
+		<table className="form-table" role="presentation">
+			<tbody>{ children }</tbody>
+		</table>
+	);
 }
 
 FormTable.propTypes = {
-  children: PropTypes.node,
+	children: PropTypes.node,
 };
 
 FormTable.defaultProps = {
-  children: null,
+	children: null,
 };
 
 export default FormTable;

@@ -11,14 +11,14 @@ import Edit from './edit';
 import deprecatedSave from './deprecated-save';
 import metadata from './block.json';
 
-registerBlockType(metadata.name, {
-  edit: Edit,
-  save: () => null,
-  deprecated: [
-    {
-      attributes: metadata.attributes,
-      supports: { align: true, html: false },
-      save: deprecatedSave,
-    },
-  ],
-});
+registerBlockType( metadata.name, {
+	edit: Edit,
+	save: () => null,
+	deprecated: [
+		{
+			attributes: metadata.attributes,
+			supports: { align: true, html: false },
+			save: deprecatedSave,
+		},
+	],
+} );

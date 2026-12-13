@@ -1,16 +1,14 @@
-import { render } from '@wordpress/element';
-import React from 'react';
+import { createRoot } from '@wordpress/element';
 import { HashRouter as Router } from 'react-router-dom';
 import './index.css';
 import App from './App';
 import { appSelector } from './appData';
 
-const appAnchorElement = document.querySelector(appSelector);
-if (appAnchorElement) {
-  render(
-    <Router>
-      <App />
-    </Router>,
-    appAnchorElement,
-  );
+const appAnchorElement = document.querySelector( appSelector );
+if ( appAnchorElement ) {
+	createRoot( appAnchorElement ).render(
+		<Router>
+			<App />
+		</Router>
+	);
 }

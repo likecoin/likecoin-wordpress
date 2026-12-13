@@ -1,6 +1,10 @@
 import {
-  useRef, useState, useEffect, useImperativeHandle, forwardRef,
-} from 'react';
+	useRef,
+	useState,
+	useEffect,
+	useImperativeHandle,
+	forwardRef,
+} from '@wordpress/element';
 import { useSelect } from '@wordpress/data';
 import { __ } from '@wordpress/i18n';
 
@@ -12,46 +16,49 @@ import InternetArchiveSetting from './Publish/InternetArchive/InternetArchiveSet
 import CheckBox from './CheckBox';
 import FormTable from './FormTable';
 
-function PublishSetting(_, ref) {
-  // eslint-disable-next-line arrow-body-style
-  const {
-    DBSiteInternetArchiveEnabled,
-  } = useSelect((select) => select(SITE_PUBLISH_STORE_NAME).selectSitePublishOptions());
+function PublishSetting( _, ref ) {
+	const { DBSiteInternetArchiveEnabled } = useSelect( ( select ) =>
+		select( SITE_PUBLISH_STORE_NAME ).selectSitePublishOptions()
+	);
 
-  const internetArchiveSettingRef = useRef();
+	const internetArchiveSettingRef = useRef();
 
-  const [showInternetArchive, setShowInternetArchive] = useState(!!(DBSiteInternetArchiveEnabled));
+	const [ showInternetArchive, setShowInternetArchive ] = useState(
+		!! DBSiteInternetArchiveEnabled
+	);
 
-  useEffect(() => {
-    setShowInternetArchive(!!DBSiteInternetArchiveEnabled);
-  }, [DBSiteInternetArchiveEnabled]);
+	useEffect( () => {
+		setShowInternetArchive( !! DBSiteInternetArchiveEnabled );
+	}, [ DBSiteInternetArchiveEnabled ] );
 
-  async function confirmHandler() {
-    const promises = [];
-    if (showInternetArchive) promises.push(internetArchiveSettingRef.current.submit());
-    await Promise.all(promises);
-  }
-  useImperativeHandle(ref, () => ({
-    submit: confirmHandler,
-  }));
-  return (
-    <>
-      <h2>{__('Publish to Internet Archive', 'likecoin')}</h2>
-      <InternetArchiveDescription />
-      {!showInternetArchive && (
-        <FormTable>
-          <CheckBox
-            checked={showInternetArchive}
-            handleCheck={setShowInternetArchive}
-            title={__('Show settings', 'likecoin')}
-          />
-        </FormTable>
-      )}
-      {showInternetArchive && (
-        <InternetArchiveSetting ref={internetArchiveSettingRef} />
-      )}
-    </>
-  );
+	async function confirmHandler() {
+		const promises = [];
+		if ( showInternetArchive ) {
+			promises.push( internetArchiveSettingRef.current.submit() );
+		}
+		await Promise.all( promises );
+	}
+	useImperativeHandle( ref, () => ( {
+		submit: confirmHandler,
+	} ) );
+	return (
+		<>
+			<h2>{ __( 'Publish to Internet Archive', 'likecoin' ) }</h2>
+			<InternetArchiveDescription />
+			{ ! showInternetArchive && (
+				<FormTable>
+					<CheckBox
+						checked={ showInternetArchive }
+						handleCheck={ setShowInternetArchive }
+						title={ __( 'Show settings', 'likecoin' ) }
+					/>
+				</FormTable>
+			) }
+			{ showInternetArchive && (
+				<InternetArchiveSetting ref={ internetArchiveSettingRef } />
+			) }
+		</>
+	);
 }
 
-export default forwardRef(PublishSetting);
+export default forwardRef( PublishSetting );

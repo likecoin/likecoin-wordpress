@@ -14,6 +14,8 @@
  * Plugin URI:   https://github.com/likecoin/likecoin-wordpress
  * Description:  FINAL LEGACY VERSION: Read-only maintenance version before 3ook.com transition. Existing widgets remain functional.
  * Version:      4.0.0
+ * Requires at least: 6.6
+ * Requires PHP: 7.4
  * Author:       LikeCoin
  * Author URI:   https://like.co/
  * License:      GPLv3

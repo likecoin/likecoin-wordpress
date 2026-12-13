@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<ruleset name="Web3Press">
+	<description>Coding standard for the Web3Press plugin.</description>
+
+	<file>likecoin</file>
+	<exclude-pattern>*/assets/js/*</exclude-pattern>
+	<exclude-pattern>*/assets/blocks/*</exclude-pattern>
+	<exclude-pattern>*/node_modules/*</exclude-pattern>
+	<exclude-pattern>*/vendor/*</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg value="sp"/>
+
+	<rule ref="WordPress"/>
+
+	<rule ref="PHPCompatibilityWP"/>
+	<config name="testVersion" value="7.4-"/>
+	<config name="minimum_wp_version" value="6.6"/>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="likecoin"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>
