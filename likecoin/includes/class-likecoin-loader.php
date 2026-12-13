@@ -111,6 +111,7 @@ final class LikeCoin_Loader {
 		// Load core constants and utilities that are needed everywhere.
 		require_once $this->plugin_path . 'includes/constant/options.php';
 		require_once $this->plugin_path . 'public/class-likecoin-public-utils.php';
+		require_once $this->plugin_path . 'includes/class-likecoin-3ook.php';
 		require_once $this->plugin_path . 'includes/class-likecoin-public.php';
 		require_once $this->plugin_path . 'blocks/class-likecoin-blocks.php';
 
@@ -159,6 +160,7 @@ final class LikeCoin_Loader {
 	private function define_public_hooks() {
 		$public = new LikeCoin_Public();
 		$public->init();
+		LikeCoin_3ook::init();
 
 		// Initialize hooks that work in both admin and public contexts.
 		LikeCoin_Internet_Archive::add_internet_archive_hook();
@@ -267,6 +269,7 @@ final class LikeCoin_Loader {
 		delete_metadata( 'user', 0, 'lc_likecoin_user', '', true );
 		delete_metadata( 'user', 0, 'lc_widget_option', '', true );
 		delete_metadata( 'user', 0, 'lc_widget_position', '', true );
+		delete_metadata( 'user', 0, LC_USER_3OOK_HANDLE, '', true );
 
 		// Clean up all post metadata, including data kept from legacy features.
 		$post_meta_keys = array(
@@ -289,6 +292,7 @@ final class LikeCoin_Loader {
 		delete_option( LC_BUTTON_OPTION_NAME );
 		delete_option( LC_PUBLISH_OPTION_NAME );
 		delete_option( LC_MONETIZATION_OPTION_NAME );
+		delete_option( LC_3OOK_OPTION_NAME );
 		delete_option( 'likecoin_plugin_version' );
 	}
 

@@ -88,6 +88,31 @@ class LikeCoin_Restful {
 				},
 			)
 		);
+
+		// 3ook.com endpoints.
+		register_rest_route(
+			'likecoin/v1',
+			'/option/3ook',
+			array(
+				'methods'             => 'GET',
+				'callback'            => array( 'LikeCoin_Restful_View', 'get_3ook_data' ),
+				'permission_callback' => function () {
+					return current_user_can( 'manage_options' );
+				},
+			)
+		);
+
+		register_rest_route(
+			'likecoin/v1',
+			'/option/3ook',
+			array(
+				'methods'             => 'POST',
+				'callback'            => array( 'LikeCoin_Restful_View', 'post_3ook_data' ),
+				'permission_callback' => function () {
+					return current_user_can( 'manage_options' );
+				},
+			)
+		);
 	}
 
 	/**

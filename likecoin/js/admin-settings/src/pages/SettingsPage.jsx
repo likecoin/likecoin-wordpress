@@ -1,6 +1,7 @@
 import { __ } from '@wordpress/i18n';
 import { useRef, useState, useCallback } from '@wordpress/element';
 import PublishSetting from '../components/PublishSetting';
+import ThreeOokSetting from '../components/ThreeOokSetting';
 import WebMonetizationSetting from '../components/WebMonetization/WebMonetizationSetting';
 import SubmitButton from '../components/SubmitButton';
 import SettingNotice from '../components/SettingNotice';
@@ -8,6 +9,7 @@ import SettingNotice from '../components/SettingNotice';
 function SettingsPage() {
 	const [ savedSuccessful, setSavedSuccessful ] = useState( false );
 	const [ errorMessage, setErrorMessage ] = useState( '' );
+	const threeOokSettingRef = useRef();
 	const publishSettingRef = useRef();
 	const webMonetizationSettingRef = useRef();
 
@@ -17,6 +19,7 @@ function SettingsPage() {
 		e.preventDefault();
 		try {
 			await Promise.all( [
+				threeOokSettingRef.current.submit(),
 				publishSettingRef.current.submit(),
 				webMonetizationSettingRef.current.submit(),
 			] );
@@ -52,6 +55,8 @@ function SettingsPage() {
 					handleNoticeDismiss={ handleNoticeDismiss }
 				/>
 			) }
+			<ThreeOokSetting ref={ threeOokSettingRef } />
+			<hr />
 			<PublishSetting ref={ publishSettingRef } />
 			<hr />
 			<WebMonetizationSetting ref={ webMonetizationSettingRef } />

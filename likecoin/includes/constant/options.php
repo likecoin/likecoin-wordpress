@@ -33,3 +33,8 @@ define( 'LC_OPTION_IA_ACCESS_KEY', 'lc_internet_archive_access_key' );
 define( 'LC_OPTION_IA_SECRET', 'lc_internet_archive_secret' );
 
 define( 'LC_OPTION_SITE_MONETIZATION_PAYMENT_POINTER', 'site_payment_pointer' );
+
+define( 'LC_3OOK_OPTION_NAME', 'lc_3ook_options' );
+define( 'LC_OPTION_3OOK_SITE_HANDLE', 'site_handle' );
+define( 'LC_OPTION_3OOK_REFERRAL_ENABLED', 'referral_enabled' );
+define( 'LC_USER_3OOK_HANDLE', 'lc_3ook_handle' );

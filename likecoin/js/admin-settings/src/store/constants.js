@@ -22,6 +22,7 @@ export const ACTION_TYPES = {
 export const API_ENDPOINTS = {
 	SITE_PUBLISH: '/likecoin/v1/option/publish',
 	WEB_MONETIZATION: '/likecoin/v1/option/web-monetization',
+	THREE_OOK: '/likecoin/v1/option/3ook',
 };
 
 export const STORE_NAMES = {

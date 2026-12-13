@@ -152,4 +152,50 @@ class LikeCoin_Restful_View {
 		$result['data'] = $monetization_options;
 		return rest_ensure_response( $result );
 	}
+
+	/**
+	 * Get 3ook.com options
+	 *
+	 * @since 5.0.0
+	 * @return WP_REST_Response REST API response.
+	 */
+	public static function get_3ook_data() {
+		$result['code'] = 200;
+		$result['data'] = LikeCoin_3ook::get_options();
+		return rest_ensure_response( $result );
+	}
+
+	/**
+	 * Save 3ook.com options
+	 *
+	 * @since 5.0.0
+	 * @param WP_REST_Request $request Full data about the request.
+	 * @return WP_REST_Response|WP_Error REST API response or error.
+	 */
+	public static function post_3ook_data( $request ) {
+		$params  = $request->get_json_params();
+		$options = LikeCoin_3ook::get_options();
+		if ( ! is_array( $params ) ) {
+			// phpcs:disable WordPress.WP.I18n.NonSingularStringLiteralDomain
+			return new WP_Error( 'invalid_parameters', __( 'Invalid parameters provided', LC_PLUGIN_SLUG ), array( 'status' => 400 ) );
+			// phpcs:enable WordPress.WP.I18n.NonSingularStringLiteralDomain
+		}
+		if ( isset( $params['siteHandle'] ) ) {
+			$raw_handle = trim( sanitize_text_field( $params['siteHandle'] ) );
+			$handle     = LikeCoin_3ook::sanitize_handle( $raw_handle );
+			if ( '' !== $raw_handle && '' === $handle ) {
+				// phpcs:disable WordPress.WP.I18n.NonSingularStringLiteralDomain
+				return new WP_Error( 'invalid_handle', __( 'Enter a 3ook.com handle such as @yourname', LC_PLUGIN_SLUG ), array( 'status' => 400 ) );
+				// phpcs:enable WordPress.WP.I18n.NonSingularStringLiteralDomain
+			}
+			$options[ LC_OPTION_3OOK_SITE_HANDLE ] = $handle;
+		}
+		if ( isset( $params['referralEnabled'] ) ) {
+			$options[ LC_OPTION_3OOK_REFERRAL_ENABLED ] = (bool) $params['referralEnabled'];
+		}
+		update_option( LC_3OOK_OPTION_NAME, $options );
+		$result['code'] = 200;
+		$result['data'] = LikeCoin_3ook::get_options();
+		return rest_ensure_response( $result );
+	}
 }

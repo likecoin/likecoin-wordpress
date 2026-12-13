@@ -109,7 +109,7 @@ class LikeCoin_Admin {
 		}
 		// phpcs:disable WordPress.WP.I18n.NonSingularStringLiteralDomain
 		$content = __(
-			'This plugin does not collect data from visitors or set cookies. If you turn on Publish to Internet Archive, the address of each post you publish is sent to the Internet Archive (web.archive.org) so that it can save a copy. If you turn on Web Monetization, a link to your wallet address is added to every page, and visitors with a Web Monetization provider may send payments to it.',
+			'This plugin does not collect data from visitors or set cookies. If you turn on Publish to Internet Archive, the address of each post you publish is sent to the Internet Archive (web.archive.org) so that it can save a copy. If you turn on Web Monetization, a link to your wallet address is added to every page, and visitors with a Web Monetization provider may send payments to it. 3ook.com Book blocks show a cover image that the browsers of visitors load from the image host of the book, and their links take visitors to 3ook.com, whose own privacy policy then applies.',
 			LC_PLUGIN_SLUG
 		);
 		// phpcs:enable WordPress.WP.I18n.NonSingularStringLiteralDomain
