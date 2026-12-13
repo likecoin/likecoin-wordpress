@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  php-lint:
+    name: PHP coding standard
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer:v2
+          coverage: none
+      - run: composer install --no-interaction --no-progress
+      - run: composer run lint
+
+  php-syntax:
+    name: PHP ${{ matrix.php }} syntax
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['7.4', '8.0', '8.1', '8.2', '8.3', '8.4', '8.5']
+    steps:
+      - uses: actions/checkout@v5
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+      - name: Check syntax
+        run: find likecoin -name '*.php' -print0 | xargs -0 -n1 php -l
+
+  js:
+    name: JS lint and build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+      - name: Check that built assets are committed
+        run: git diff --exit-code -- likecoin/assets
+
+  zip:
+    name: Plugin zip
+    needs: [php-lint, php-syntax, js]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Zip plugin
+        run: zip -r likecoin.zip likecoin -x 'likecoin/js/*' 'likecoin/blocks/*/*.jsx' 'likecoin/blocks/*/*.js' 'likecoin/blocks/*/block.json'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: likecoin
+          path: likecoin.zip

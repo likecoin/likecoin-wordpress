@@ -2,41 +2,29 @@ import { __ } from '@wordpress/i18n';
 import { createInterpolateElement, createElement } from '@wordpress/element';
 import Link from '../Link';
 
-const localizedWebMonetizationShortIntro = createInterpolateElement(
-  __(
-    "<WebMonetization/> is an API that allows websites to request small payments from users facilitated by the browser and the user's Web Monetization provider.",
-    'likecoin',
-  ),
-  {
-    WebMonetization: createElement(Link, {
-      text: __('Web Monetization', 'likecoin'),
-      linkAddress: 'https://webmonetization.org/',
-    }),
-  },
-);
-const localizedWebMonetizationLongIntro = createInterpolateElement(
-  __(
-    'You would need to register a <PaymentPointer/> to enable web monetization. However LikeCoin is working hard to integrate web monetization natively into our ecosystem. Follow our latest progress <Here/>!',
-    'likecoin',
-  ),
-  {
-    PaymentPointer: createElement(Link, {
-      text: __('payment pointer', 'likecoin'),
-      linkAddress: 'https://webmonetization.org/docs/ilp-wallets',
-    }),
-    Here: createElement(Link, {
-      text: __('here', 'likecoin'),
-      linkAddress: 'https://community.webmonetization.org/likecoinprotocol',
-    }),
-  },
-);
 function WebMonetizationDescription() {
-  return (
-    <div>
-      <p>{localizedWebMonetizationShortIntro}</p>
-      <p>{localizedWebMonetizationLongIntro}</p>
-    </div>
-  );
+	const intro = createInterpolateElement(
+		__(
+			'<WebMonetization/> lets visitors who use a Web Monetization provider send small payments to your wallet while they read. Enter your wallet address and the plugin adds a monetization link to every page.',
+			'likecoin'
+		),
+		{
+			WebMonetization: createElement( Link, {
+				text: __( 'Web Monetization', 'likecoin' ),
+				linkAddress: 'https://webmonetization.org/',
+			} ),
+		}
+	);
+	const legacy = __(
+		'A payment pointer that starts with $ also works: it is saved as the matching wallet address.',
+		'likecoin'
+	);
+	return (
+		<div>
+			<p>{ intro }</p>
+			<p>{ legacy }</p>
+		</div>
+	);
 }
 
 export default WebMonetizationDescription;

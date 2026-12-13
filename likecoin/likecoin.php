@@ -12,8 +12,10 @@
 
  * Plugin Name:  Web3Press by LikeCoin
  * Plugin URI:   https://github.com/likecoin/likecoin-wordpress
- * Description:  FINAL LEGACY VERSION: Read-only maintenance version before 3ook.com transition. Existing widgets remain functional.
- * Version:      4.0.0
+ * Description:  Show 3ook.com books with referral links, back up posts to the Internet Archive, and receive Web Monetization payments.
+ * Version:      5.0.0
+ * Requires at least: 6.6
+ * Requires PHP: 7.4
  * Author:       LikeCoin
  * Author URI:   https://like.co/
  * License:      GPLv3
@@ -41,7 +43,7 @@ define( 'LC_URI', plugin_dir_url( __FILE__ ) );
 define( 'LC_DIR', plugin_dir_path( __FILE__ ) );
 define( 'LC_PLUGIN_SLUG', 'likecoin' );
 define( 'LC_PLUGIN_NAME', 'Web3Press By LikeCoin' );
-define( 'LC_PLUGIN_VERSION', '4.0.0' );
+define( 'LC_PLUGIN_VERSION', '5.0.0' );
 
 // Prevent direct access.
 if ( ! defined( 'ABSPATH' ) ) {

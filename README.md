@@ -4,27 +4,18 @@
 [![WordPress plugin rating](https://img.shields.io/wordpress/plugin/r/likecoin.svg)](https://wordpress.org/plugins/likecoin/)
 [![WordPress plugin version](https://img.shields.io/wordpress/plugin/v/likecoin.svg)](https://wordpress.org/plugins/likecoin/)
 [![WordPress version tested](https://img.shields.io/wordpress/v/likecoin.svg)](https://wordpress.org/plugins/likecoin/)
-[![CircleCI](https://circleci.com/gh/likecoin/likecoin-wordpress.svg?style=svg)](https://circleci.com/gh/likecoin/likecoin-wordpress)
-[![Greenkeeper badge](https://badges.greenkeeper.io/likecoin/likecoin-wordpress.svg)](https://greenkeeper.io/)
+[![CI](https://github.com/likecoin/likecoin-wordpress/actions/workflows/ci.yml/badge.svg)](https://github.com/likecoin/likecoin-wordpress/actions/workflows/ci.yml)
 
-## Important Migration Notice
+## About
 
-**This plugin is transitioning from liker.land to 3ook.com** - the next evolution of decentralized bookstore technology.
+Web3Press 5.0 connects WordPress to [3ook.com](https://3ook.com), the decentralized bookstore that replaced Liker Land:
 
-### What's Changing:
-- **Read-Only State**: The plugin will enter read-only mode during the migration preparation
-- **No More NFT Publishing**: All publish to ISCN and NFT functions have been removed
-- **Widget Migration**: LikeCoin buttons and NFT widgets will migrate to 3ook.com widgets
-- **New Features**: Display book collections from 3ook.com or recommend specific books
+- **3ook.com Book block** and `[3ook_book url="..."]` shortcode: a book card built from the store page's Open Graph tags, cached for a day, with author overrides.
+- **Referral links:** book links carry `?from=@handle`, using the post author's 3ook.com handle or the site's.
+- **Publish to Internet Archive** for every public post type, with the result shown in post lists.
+- **Web Monetization** with the `<link rel="monetization">` wallet address tag.
 
-### What Still Works:
-- Control display settings for LikeCoin buttons and NFT widgets
-- Update ISCN ID and Arweave ID for posts
-- Assign Liker ID to site or post (will be removed in next version)
-- Internet Archive integration and payment pointer functions
-
-### About 3ook.com:
-3ook.com is a decentralized bookstore running on EVM blockchain - the next evolution of liker.land. Like its predecessor, it focuses on empowering creators and building decentralized communities around content.
+The LikeCoin button, ISCN badge and Writing NFT blocks were removed in 5.0 because the like.co services behind them are retired. Existing Writing NFT blocks render nothing.
 
 ## Development Setup
 
@@ -45,54 +36,24 @@ docker-compose up
 ```
 
 ## JavaScript Development
-Auto rebuild script in dev mode. Only one javascript component can be run at a time.
+Requires Node.js 22 or newer.
 ``` bash
-# DePub metabox for classic editor
-npm run dev:admin:metabox
+npm ci
 
-# LikeCoin plugin admin setting pages
+# Rebuild the admin settings page in watch mode
 npm run dev:admin:settings
 
-# DePub Editor sidebar for Gutenberg
-npm run dev:sidebar
-```
+# Build everything before committing; the built files in likecoin/assets are committed
+npm run build
 
-
-## Lint
-TODO: we are running these command in host, should switch to docker-based test command
-
-Run PHP sniffer for PHP lint
-``` bash
-# Install composer if not exists
-# brew install composer
-
-# Install dependencies
-composer install
-
-# Install WordPress PHP Coding standard
-cd vendors
-git clone -b master https://github.com/WordPress-Coding-Standards/WordPress-Coding-Standards.git ./wpcs
-./bin/phpcs --config-set installed_paths `pwd`/wpcs
-cd ..
-
-# Run phpcs
-./vendor/bin/phpcs likecoin --standard=WordPress --extensions=php
-
-# or, run phpcbf for autofix
-./vendor/bin/phpcbf likecoin --standard=WordPress --extensions=php
-```
-
-Run Eslint and Stylelint for javascript lint
-``` bash
-# run eslint and stylelint
+# Lint JS and CSS
 npm run lint
 ```
 
-## Production
-
-Javascript files need to be transpile using wp-script
-
+## PHP Development
 ``` bash
-# Run wp-script/webpack
-npm run build
+composer install
+
+# Check the WordPress coding standard and PHP 7.4+ compatibility
+composer run lint
 ```

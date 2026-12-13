@@ -1,0 +1,52 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "likecoin/book-card",
+	"version": "5.0.0",
+	"title": "3ook.com Book",
+	"category": "embed",
+	"icon": "book",
+	"description": "Show a book from 3ook.com with its cover, title and price, linked to the store with your referral.",
+	"keywords": [ "3ook", "book", "ebook", "store", "likecoin" ],
+	"supports": {
+		"align": [ "wide", "full" ],
+		"html": false,
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
+	},
+	"attributes": {
+		"url": {
+			"type": "string",
+			"default": ""
+		},
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"author": {
+			"type": "string",
+			"default": ""
+		},
+		"description": {
+			"type": "string",
+			"default": ""
+		},
+		"coverUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"price": {
+			"type": "string",
+			"default": ""
+		},
+		"showDescription": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"textdomain": "likecoin",
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css"
+}

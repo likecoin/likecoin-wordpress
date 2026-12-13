@@ -33,73 +33,57 @@ if ( ! defined( 'ABSPATH' ) ) {
 class LikeCoin_Public_Utils {
 
 	/**
-	 * Add web monetization header if payment pointer is set
+	 * Turn a Web Monetization wallet address or legacy payment pointer into a URL
+	 *
+	 * A payment pointer such as $wallet.example.com/alice is shorthand for
+	 * https://wallet.example.com/alice, which is the wallet address form the
+	 * current Web Monetization link element expects.
+	 *
+	 * @since 5.0.0
+	 * @param string $value Wallet address or payment pointer.
+	 * @return string Wallet address URL, or an empty string if it is not valid.
+	 */
+	public static function normalize_wallet_address( $value ) {
+		$value = trim( (string) $value );
+		if ( '' === $value ) {
+			return '';
+		}
+		if ( '$' === substr( $value, 0, 1 ) ) {
+			$value = 'https://' . substr( $value, 1 );
+		} elseif ( ! preg_match( '#^https?://#i', $value ) ) {
+			$value = 'https://' . $value;
+		}
+		$value = esc_url_raw( $value, array( 'https' ) );
+		return wp_http_validate_url( $value ) ? $value : '';
+	}
+
+	/**
+	 * Add the Web Monetization link element if a wallet address is set
 	 *
 	 * @since 4.0.0
 	 * @return void
 	 */
 	public static function add_web_monetization_header() {
 		$option = get_option( LC_MONETIZATION_OPTION_NAME );
-		if ( isset( $option[ LC_OPTION_SITE_MONETIZATION_PAYMENT_POINTER ] ) && ! empty( $option[ LC_OPTION_SITE_MONETIZATION_PAYMENT_POINTER ] ) ) {
-			echo '<meta name="monetization" content="' . esc_attr( $option[ LC_OPTION_SITE_MONETIZATION_PAYMENT_POINTER ] ) . '">';
+		if ( empty( $option[ LC_OPTION_SITE_MONETIZATION_PAYMENT_POINTER ] ) ) {
+			return;
+		}
+		$wallet_address = self::normalize_wallet_address( $option[ LC_OPTION_SITE_MONETIZATION_PAYMENT_POINTER ] );
+		if ( $wallet_address ) {
+			echo '<link rel="monetization" href="' . esc_url( $wallet_address ) . '" />' . "\n";
 		}
 	}
 
 	/**
-	 * Add ISCN badge for a post if ISCN exists (legacy format)
+	 * Handle the retired [likecoin] shortcode
 	 *
-	 * @since 4.0.0
-	 * @param WP_Post $post Post object.
-	 * @return string ISCN badge HTML or empty string.
+	 * The LikeCoin button was retired in 5.0. The shortcode stays registered so
+	 * that posts which still contain it show nothing instead of the raw tag.
+	 *
+	 * @since 5.0.0
+	 * @return string Always an empty string.
 	 */
-	public static function add_iscn_badge( $post ) {
-		$post_id = $post->ID;
-		$option  = get_option( LC_PUBLISH_OPTION_NAME );
-
-		$is_dark_badge   = 0;
-		$show_iscn_badge = false;
-
-		if ( isset( $option[ LC_OPTION_ISCN_BADGE_STYLE_OPTION ] ) ) {
-			$iscn_badge_style_option = $option[ LC_OPTION_ISCN_BADGE_STYLE_OPTION ];
-			switch ( $iscn_badge_style_option ) {
-				case 'dark':
-					$show_iscn_badge = true;
-					$is_dark_badge   = 1;
-					break;
-				case 'light':
-					$show_iscn_badge = true;
-					break;
-				case 'none':
-					break;
-			}
-		}
-
-		if ( $show_iscn_badge ) {
-			$iscn_testnet_info   = get_post_meta( $post_id, LC_ISCN_DEV_INFO, true );
-			$iscn_mainnet_info   = get_post_meta( $post_id, LC_ISCN_INFO, true );
-			$iscn_hash           = null;
-			$iscn_view_page_url  = null;
-			$iscn_badge_endpoint = null;
-			if ( $iscn_mainnet_info ) {
-				$iscn_hash           = $iscn_mainnet_info['iscn_hash'];
-				$iscn_id             = $iscn_mainnet_info['iscn_id'];
-				$iscn_view_page_url  = 'https://app.' . LC_LIKE_CO_HOST . '/view/' . rawurlencode( $iscn_id );
-				$iscn_badge_endpoint = 'https://static.like.co/badge/iscn/';
-			} elseif ( $iscn_testnet_info ) {
-				$iscn_hash           = $iscn_testnet_info['iscn_hash'];
-				$iscn_view_page_url  = 'https://like.co/in/tx/iscn/dev/' . $iscn_hash;
-				$iscn_badge_endpoint = 'https://static.like.co/badge/iscn/dev/';
-			}
-			$widget_code = '';
-			if ( strlen( $iscn_hash ) > 0 ) {
-				$widget_code = '<figure class="likecoin-iscn-badge">' .
-				'<a href="' . $iscn_view_page_url . '" target="_blank" rel="noopener">' .
-				'<img ' .
-				'src="' . $iscn_badge_endpoint . $iscn_hash . '.svg?dark=' . $is_dark_badge . '"' .
-				'width="164" height="36"></a></figure>';
-			}
-			return $widget_code;
-		}
+	public static function legacy_shortcode() {
 		return '';
 	}
 }

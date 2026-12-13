@@ -5,10 +5,10 @@ body {
 		-apple-system,
 		BlinkMacSystemFont,
 		"Segoe UI",
-		"Roboto",
-		"Oxygen",
-		"Ubuntu",
-		"Cantarell",
+		Roboto,
+		Oxygen,
+		Ubuntu,
+		Cantarell,
 		"Fira Sans",
 		"Droid Sans",
 		"Helvetica Neue",
@@ -80,9 +80,9 @@ div {
 .optionDetails {
 	padding: 15px 10px;
 
-	color: black;
+	color: #000;
 
-	font-weight: normal;
+	font-weight: 400;
 }
 
 .likecoinTable th {
@@ -91,7 +91,7 @@ div {
 
 	vertical-align: middle;
 
-	background: white;
+	background: #fff;
 
 	font-size: 14px;
 	font-weight: 600;
@@ -128,7 +128,7 @@ table {
 	text-indent: initial;
 
 	border-collapse: separate;
-	border-color: grey;
+	border-color: #808080;
 }
 
 .likecoinSubmitButton {
@@ -139,7 +139,7 @@ table {
 	text-align: center;
 	text-decoration: none;
 
-	color: white;
+	color: #fff;
 	border: 0;
 	background-color: #28646e;
 
@@ -185,14 +185,13 @@ table {
 	position: absolute;
 
 	overflow: hidden;
-	clip: rect(1px, 1px, 1px, 1px);
 
 	width: 1px;
 	height: 1px;
 	margin: -1px;
 	padding: 0;
 
-	word-wrap: normal !important;
+	overflow-wrap: normal !important;
 
 	border: 0;
 	-webkit-clip-path: inset(50%);
@@ -232,7 +231,7 @@ table {
 	height: 22px;
 
 	color: #737373;
-	fill: currentColor;
+	fill: currentcolor;
 }
 
 .likecoin .likecoinButton {
@@ -243,7 +242,7 @@ table {
 	text-align: center;
 	text-decoration: none;
 
-	color: white;
+	color: #fff;
 	border: 0;
 	background-color: #28646e;
 
@@ -275,7 +274,7 @@ table {
 	padding: 20px 40px;
 
 	color: #d8d8d8;
-	background: white;
+	background: #fff;
 }
 
 .likecoin .previewSection span {
@@ -316,7 +315,7 @@ table {
 
 	vertical-align: middle;
 
-	background: white;
+	background: #fff;
 
 	font-size: 14px;
 	font-weight: 600;
@@ -380,7 +379,7 @@ table {
 	justify-content: space-between;
 
 	padding: 20px;
-		
+
 	border: 1px solid var(--lcp-admin-panel-border-color);
 	border-bottom: 0;
 	border-top-left-radius: var(--lcp-admin-panel-radius);
@@ -388,9 +387,9 @@ table {
 	background: var(--lcp-admin-header-color);
 }
 
-.lcp-admin-header__portfolio-button {		
+.lcp-admin-header__portfolio-button {
 	padding: 6px 14px;
-	
+
 	text-decoration: none;
 
 	color: var(--lcp-color-dark-gray);
@@ -399,7 +398,7 @@ table {
 	border-radius: 9999px;
 }
 
-.lcp-admin-header__portfolio-button:hover {		
+.lcp-admin-header__portfolio-button:hover {
 	color: var(--lcp-color-like-green);
 
 	border-color: var(--lcp-color-like-green);

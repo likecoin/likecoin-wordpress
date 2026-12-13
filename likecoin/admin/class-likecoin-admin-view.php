@@ -65,17 +65,6 @@ class LikeCoin_Admin_View {
 		);
 		add_action( 'load-' . $likecoin_admin_plugin_page, array( __CLASS__, 'load_menu_admin_js' ) );
 
-		global $likecoin_button_page;
-		$likecoin_button_page = add_submenu_page(
-			'likecoin',
-			__( 'Web3Press', 'likecoin' ),
-			__( 'Liker ID', 'likecoin' ),
-			'edit_posts',
-			'likecoin_liker_id',
-			array( __CLASS__, 'show_admin_main_page_content' )
-		);
-		add_action( 'load-' . $likecoin_button_page, array( __CLASS__, 'load_menu_admin_js' ) );
-
 		global $likecoin_help_page;
 		$likecoin_help_page = add_submenu_page(
 			'likecoin',
@@ -162,9 +151,8 @@ class LikeCoin_Admin_View {
 			'likecoin-admin-js',
 			'likecoinReactAppData',
 			array(
-				'appSelector'   => '#likecoin-admin-settings',
-				'likecoHost'    => LC_LIKE_CO_HOST,
-				'likerlandHost' => LC_LIKER_LAND_HOST,
+				'appSelector'      => '#likecoin-admin-settings',
+				'canManageOptions' => current_user_can( 'manage_options' ),
 			)
 		);
 	}
