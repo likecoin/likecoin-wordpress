@@ -28,6 +28,7 @@
     "@wordpress/data": "^11.3.0",
     "@wordpress/element": "^10.3.0",
     "@wordpress/i18n": "^7.3.0",
+    "@wordpress/plugins": "^8.3.0",
     "@wordpress/server-side-render": "^7.3.0",
     "prop-types": "^15.8.1",
     "react": "^18.3.1",

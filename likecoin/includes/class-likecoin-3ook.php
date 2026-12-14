@@ -51,6 +51,26 @@ class LikeCoin_3ook {
 	const ERROR_CACHE_TTL = HOUR_IN_SECONDS;
 
 	/**
+	 * LikeCoin API that turns a 3ook.com handle into the author's wallet.
+	 */
+	const USER_API_URL = 'https://api.like.co/users/id/';
+
+	/**
+	 * LikeCoin indexer that lists the books a wallet has published.
+	 */
+	const INDEXER_URL = 'https://indexer.v3.like.co/protocol/api/account/';
+
+	/**
+	 * Seconds to cache an author's list of books.
+	 */
+	const AUTHOR_BOOKS_CACHE_TTL = 6 * HOUR_IN_SECONDS;
+
+	/**
+	 * Most books read for one author.
+	 */
+	const MAX_AUTHOR_BOOKS = 100;
+
+	/**
 	 * Register hooks
 	 *
 	 * @since 5.0.0
@@ -62,6 +82,303 @@ class LikeCoin_3ook {
 		add_action( 'edit_user_profile', array( __CLASS__, 'render_user_profile_field' ) );
 		add_action( 'personal_options_update', array( __CLASS__, 'save_user_profile_field' ) );
 		add_action( 'edit_user_profile_update', array( __CLASS__, 'save_user_profile_field' ) );
+		add_action( 'init', array( __CLASS__, 'register_post_meta' ) );
+		add_action( 'rest_api_init', array( __CLASS__, 'register_rest_routes' ) );
+		add_filter( 'the_content', array( __CLASS__, 'append_book_to_content' ), 20 );
+	}
+
+	/**
+	 * Register the per-post book settings, editable from the post editor
+	 *
+	 * @since 5.1.0
+	 * @return void
+	 */
+	public static function register_post_meta() {
+		$auth = function ( $allowed, $meta_key, $post_id ) {
+			return current_user_can( 'edit_post', $post_id );
+		};
+		register_post_meta(
+			'post',
+			LC_POST_3OOK_BOOK,
+			array(
+				'type'              => 'string',
+				'description'       => 'Store link or address of the 3ook.com book shown at the end of the post. Empty means the author\'s latest book.',
+				'single'            => true,
+				'default'           => '',
+				'show_in_rest'      => true,
+				'sanitize_callback' => array( __CLASS__, 'parse_book_address' ),
+				'auth_callback'     => $auth,
+			)
+		);
+		register_post_meta(
+			'post',
+			LC_POST_3OOK_BOOK_DISPLAY,
+			array(
+				'type'              => 'string',
+				'description'       => 'Whether to show a 3ook.com book at the end of the post: show, hide, or empty to follow the site setting.',
+				'single'            => true,
+				'default'           => '',
+				'show_in_rest'      => array(
+					'schema' => array(
+						'type' => 'string',
+						'enum' => array( '', 'show', 'hide' ),
+					),
+				),
+				'sanitize_callback' => function ( $value ) {
+					return in_array( $value, array( 'show', 'hide' ), true ) ? $value : '';
+				},
+				'auth_callback'     => $auth,
+			)
+		);
+	}
+
+	/**
+	 * Register the REST route that lists an author's books for the editor
+	 *
+	 * @since 5.1.0
+	 * @return void
+	 */
+	public static function register_rest_routes() {
+		register_rest_route(
+			'likecoin/v1',
+			'/3ook/author-books',
+			array(
+				'methods'             => 'GET',
+				'callback'            => array( __CLASS__, 'rest_get_author_books' ),
+				'permission_callback' => function () {
+					return current_user_can( 'edit_posts' );
+				},
+				'args'                => array(
+					'author' => array(
+						'type'    => 'integer',
+						'default' => 0,
+						'minimum' => 0,
+					),
+				),
+			)
+		);
+	}
+
+	/**
+	 * REST callback: the books of a post author, found by their 3ook.com handle
+	 *
+	 * @since 5.1.0
+	 * @param WP_REST_Request $request Request with the author's user id.
+	 * @return WP_REST_Response Handle, whether the site handle was used, books and the auto-book setting.
+	 */
+	public static function rest_get_author_books( $request ) {
+		$author_id     = (int) $request['author'];
+		$author_handle = $author_id ? self::sanitize_handle( get_user_meta( $author_id, LC_USER_3OOK_HANDLE, true ) ) : '';
+		$options       = self::get_options();
+		$handle        = $author_handle ? $author_handle : self::sanitize_handle( $options[ LC_OPTION_3OOK_SITE_HANDLE ] );
+		$books         = $handle ? self::get_author_books( $handle ) : array();
+		return rest_ensure_response(
+			array(
+				'handle'         => $handle,
+				'isSiteHandle'   => $handle && ! $author_handle,
+				'books'          => is_wp_error( $books ) ? array() : $books,
+				'error'          => is_wp_error( $books ) ? $books->get_error_message() : '',
+				'autoBookOnSite' => ! empty( $options[ LC_OPTION_3OOK_AUTO_BOOK ] ),
+			)
+		);
+	}
+
+	/**
+	 * Find the wallet that publishes books for a 3ook.com handle, cached
+	 *
+	 * @since 5.1.0
+	 * @param string $handle Handle without the @.
+	 * @return string Lowercase 0x wallet address, or an empty string if the handle is unknown.
+	 */
+	public static function get_handle_wallet( $handle ) {
+		$cache_key = 'lc_3ook_wallet_' . md5( $handle );
+		$cached    = get_transient( $cache_key );
+		if ( is_array( $cached ) ) {
+			return $cached['wallet'];
+		}
+		$response = wp_safe_remote_get(
+			self::USER_API_URL . rawurlencode( $handle ) . '/min',
+			array(
+				'timeout'    => 8,
+				'user-agent' => 'Web3Press WordPress Plugin ' . LC_PLUGIN_VERSION,
+			)
+		);
+		$code     = is_wp_error( $response ) ? 0 : (int) wp_remote_retrieve_response_code( $response );
+		if ( 200 !== $code && 404 !== $code ) {
+			// Network trouble: retry soon rather than remember "no wallet".
+			set_transient( $cache_key, array( 'wallet' => '' ), 5 * MINUTE_IN_SECONDS );
+			return '';
+		}
+		$user   = 200 === $code ? json_decode( wp_remote_retrieve_body( $response ), true ) : null;
+		$wallet = is_array( $user ) && isset( $user['evmWallet'] ) && preg_match( '/^0x[0-9a-fA-F]{40}$/', (string) $user['evmWallet'] )
+			? strtolower( $user['evmWallet'] )
+			: '';
+		set_transient( $cache_key, array( 'wallet' => $wallet ), DAY_IN_SECONDS );
+		return $wallet;
+	}
+
+	/**
+	 * List the books an author has published on 3ook.com, newest first, cached
+	 *
+	 * @since 5.1.0
+	 * @param string $handle 3ook.com handle without the @.
+	 * @return array[]|WP_Error Books with address, url, title, author and image; an error if 3ook.com can't be reached.
+	 */
+	public static function get_author_books( $handle ) {
+		$handle = self::sanitize_handle( $handle );
+		if ( ! $handle ) {
+			return array();
+		}
+		$cache_key = 'lc_3ook_author_books_' . md5( $handle );
+		$cached    = get_transient( $cache_key );
+		if ( is_array( $cached ) ) {
+			return $cached;
+		}
+
+		$wallet = self::get_handle_wallet( $handle );
+		if ( ! $wallet ) {
+			return new WP_Error(
+				'likecoin_3ook_unknown_handle',
+				/* translators: %s is a 3ook.com handle */
+				sprintf( __( 'Could not find @%s on 3ook.com.', 'likecoin' ), $handle )
+			);
+		}
+		$response = wp_safe_remote_get(
+			add_query_arg(
+				array(
+					'pagination.limit'           => self::MAX_AUTHOR_BOOKS,
+					'reverse'                    => 'true',
+					'contract_level_metadata_eq' => rawurlencode( '@type,Book' ),
+				),
+				self::INDEXER_URL . $wallet . '/booknfts'
+			),
+			array(
+				'timeout'    => 10,
+				'user-agent' => 'Web3Press WordPress Plugin ' . LC_PLUGIN_VERSION,
+			)
+		);
+		if ( is_wp_error( $response ) || 200 !== (int) wp_remote_retrieve_response_code( $response ) ) {
+			return new WP_Error( 'likecoin_3ook_unreachable', __( 'Could not reach 3ook.com. Try again later.', 'likecoin' ) );
+		}
+		$body  = json_decode( wp_remote_retrieve_body( $response ), true );
+		$books = array();
+		if ( is_array( $body ) && isset( $body['data'] ) && is_array( $body['data'] ) ) {
+			foreach ( $body['data'] as $record ) {
+				$address  = self::parse_book_address( isset( $record['address'] ) ? $record['address'] : '' );
+				$metadata = isset( $record['metadata'] ) && is_array( $record['metadata'] ) ? $record['metadata'] : array();
+				$title    = isset( $metadata['name'] ) ? $metadata['name'] : ( isset( $record['name'] ) ? $record['name'] : '' );
+				if ( ! $address || '' === trim( (string) $title ) ) {
+					continue;
+				}
+				$author = isset( $metadata['author'] ) ? $metadata['author'] : '';
+				if ( is_array( $author ) ) {
+					$author = isset( $author['name'] ) ? $author['name'] : '';
+				}
+				$books[] = array(
+					'address' => $address,
+					'url'     => self::get_book_url( $address ),
+					'title'   => sanitize_text_field( $title ),
+					'author'  => sanitize_text_field( (string) $author ),
+					'image'   => self::normalize_image_url( isset( $metadata['image'] ) ? $metadata['image'] : '' ),
+				);
+			}
+		}
+		set_transient( $cache_key, $books, self::AUTHOR_BOOKS_CACHE_TTL );
+		return $books;
+	}
+
+	/**
+	 * Turn an ar:// or ipfs:// image address into an https URL
+	 *
+	 * @since 5.1.0
+	 * @param string $uri Image address from the book's metadata.
+	 * @return string https URL, or an empty string.
+	 */
+	public static function normalize_image_url( $uri ) {
+		$uri = trim( (string) $uri );
+		if ( 0 === strpos( $uri, 'ar://' ) ) {
+			$uri = 'https://arweave.net/' . substr( $uri, 5 );
+		} elseif ( 0 === strpos( $uri, 'ipfs://' ) ) {
+			$uri = 'https://w3s.link/ipfs/' . substr( $uri, 7 );
+		}
+		return esc_url_raw( $uri, array( 'https' ) );
+	}
+
+	/**
+	 * Whether a post shows a book at its end, from its own setting or the site's
+	 *
+	 * @since 5.1.0
+	 * @param WP_Post $post Post.
+	 * @return bool
+	 */
+	public static function is_auto_book_shown( $post ) {
+		$display = get_post_meta( $post->ID, LC_POST_3OOK_BOOK_DISPLAY, true );
+		if ( 'show' === $display ) {
+			return true;
+		}
+		if ( 'hide' === $display ) {
+			return false;
+		}
+		$options = self::get_options();
+		return ! empty( $options[ LC_OPTION_3OOK_AUTO_BOOK ] );
+	}
+
+	/**
+	 * Find the book to show at the end of a post
+	 *
+	 * The book picked for the post, otherwise the author's latest book.
+	 *
+	 * @since 5.1.0
+	 * @param WP_Post $post Post.
+	 * @return string Book address, or an empty string if there is none.
+	 */
+	public static function get_auto_book_address( $post ) {
+		$address = self::parse_book_address( get_post_meta( $post->ID, LC_POST_3OOK_BOOK, true ) );
+		if ( $address ) {
+			return $address;
+		}
+		$handle = self::get_referral_handle( $post );
+		if ( ! $handle ) {
+			// Referrals may be off; the author's handle still says whose books to show.
+			$handle = self::sanitize_handle( get_user_meta( (int) $post->post_author, LC_USER_3OOK_HANDLE, true ) );
+			if ( ! $handle ) {
+				$options = self::get_options();
+				$handle  = self::sanitize_handle( $options[ LC_OPTION_3OOK_SITE_HANDLE ] );
+			}
+		}
+		$books = $handle ? self::get_author_books( $handle ) : array();
+		return ! is_wp_error( $books ) && ! empty( $books ) ? $books[0]['address'] : '';
+	}
+
+	/**
+	 * Add the post's book card after the content of single posts
+	 *
+	 * Skipped when the post already has a 3ook.com Book block, so the book
+	 * never shows twice.
+	 *
+	 * @since 5.1.0
+	 * @param string $content Post content.
+	 * @return string Content, with the book card added when it applies.
+	 */
+	public static function append_book_to_content( $content ) {
+		$post = get_post();
+		// Block themes render the post outside "the loop", so check that this
+		// is the post the page is about instead of using in_the_loop().
+		if ( ! $post || 'post' !== $post->post_type || ! is_singular( 'post' ) || (int) get_queried_object_id() !== (int) $post->ID ) {
+			return $content;
+		}
+		if ( doing_filter( 'get_the_excerpt' ) || doing_filter( 'wp_trim_excerpt' ) ) {
+			return $content;
+		}
+		if ( ! self::is_auto_book_shown( $post ) || has_block( 'likecoin/book-card', $post ) || has_shortcode( $post->post_content, '3ook_book' ) ) {
+			return $content;
+		}
+		$address = self::get_auto_book_address( $post );
+		if ( ! $address ) {
+			return $content;
+		}
+		wp_enqueue_style( 'likecoin-book-card-style' );
+		return $content . self::render_book_card( array( 'url' => $address ) );
 	}
 
 	/**
@@ -79,6 +396,7 @@ class LikeCoin_3ook {
 			array(
 				LC_OPTION_3OOK_SITE_HANDLE      => '',
 				LC_OPTION_3OOK_REFERRAL_ENABLED => true,
+				LC_OPTION_3OOK_AUTO_BOOK        => false,
 			),
 			$option
 		);
@@ -297,7 +615,14 @@ class LikeCoin_3ook {
 			);
 		}
 
-		$wrapper = function_exists( 'get_block_wrapper_attributes' ) && WP_Block_Supports::$block_to_render
+		// Use block supports only while rendering this block. When the card is
+		// added to a post or a shortcode inside another block, such as a block
+		// theme's Post Content, the wrapper would copy that block's classes and
+		// break the layout.
+		$rendering_block = class_exists( 'WP_Block_Supports' ) && is_array( WP_Block_Supports::$block_to_render )
+			&& isset( WP_Block_Supports::$block_to_render['blockName'] )
+			&& 'likecoin/book-card' === WP_Block_Supports::$block_to_render['blockName'];
+		$wrapper         = function_exists( 'get_block_wrapper_attributes' ) && $rendering_block
 			? get_block_wrapper_attributes( array( 'class' => 'likecoin-3ook-book' ) )
 			: 'class="' . esc_attr( trim( 'likecoin-3ook-book ' . $attributes['className'] ) ) . '"';
 

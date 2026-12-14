@@ -193,6 +193,9 @@ class LikeCoin_Restful_View {
 		if ( isset( $params['referralEnabled'] ) ) {
 			$options[ LC_OPTION_3OOK_REFERRAL_ENABLED ] = (bool) $params['referralEnabled'];
 		}
+		if ( isset( $params['autoBookEnabled'] ) ) {
+			$options[ LC_OPTION_3OOK_AUTO_BOOK ] = (bool) $params['autoBookEnabled'];
+		}
 		update_option( LC_3OOK_OPTION_NAME, $options );
 		$result['code'] = 200;
 		$result['data'] = LikeCoin_3ook::get_options();
