@@ -1,0 +1,41 @@
+.likecoin-3ook-book__setup {
+	width: 100%;
+}
+
+.likecoin-3ook-books__note {
+	color: #757575;
+}
+
+.likecoin-3ook-books__list {
+	margin: 0 0 1em;
+	padding: 0;
+	list-style: none;
+
+	li {
+		margin: 0 0 4px;
+	}
+}
+
+.components-button.likecoin-3ook-books__item {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	width: 100%;
+	height: auto;
+	min-height: 36px;
+	padding: 6px;
+	text-align: left;
+	white-space: normal;
+
+	img {
+		flex: 0 0 auto;
+		width: 32px;
+		height: auto;
+		border-radius: 2px;
+	}
+}
+
+.likecoin-3ook-books__title {
+	font-weight: 600;
+	line-height: 1.3;
+}

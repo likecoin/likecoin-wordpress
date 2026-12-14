@@ -6,6 +6,7 @@
 	padding: 1em;
 	border: 1px solid rgba(0, 0, 0, 0.15);
 	border-radius: 8px;
+	box-sizing: border-box;
 
 	p {
 		margin: 0 0 0.5em;
@@ -14,6 +15,7 @@
 
 .likecoin-3ook-book__cover {
 	flex: 0 0 auto;
+	margin: 0;
 
 	img {
 		display: block;
@@ -26,6 +28,7 @@
 
 .likecoin-3ook-book__body {
 	flex: 1 1 auto;
+	margin: 0;
 	min-width: 0;
 }
 
