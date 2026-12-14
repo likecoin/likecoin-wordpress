@@ -615,7 +615,14 @@ class LikeCoin_3ook {
 			);
 		}
 
-		$wrapper = function_exists( 'get_block_wrapper_attributes' ) && WP_Block_Supports::$block_to_render
+		// Use block supports only while rendering this block. When the card is
+		// added to a post or a shortcode inside another block, such as a block
+		// theme's Post Content, the wrapper would copy that block's classes and
+		// break the layout.
+		$rendering_block = class_exists( 'WP_Block_Supports' ) && is_array( WP_Block_Supports::$block_to_render )
+			&& isset( WP_Block_Supports::$block_to_render['blockName'] )
+			&& 'likecoin/book-card' === WP_Block_Supports::$block_to_render['blockName'];
+		$wrapper         = function_exists( 'get_block_wrapper_attributes' ) && $rendering_block
 			? get_block_wrapper_attributes( array( 'class' => 'likecoin-3ook-book' ) )
 			: 'class="' . esc_attr( trim( 'likecoin-3ook-book ' . $attributes['className'] ) ) . '"';
 
