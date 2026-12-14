@@ -80,6 +80,8 @@ No. It sets no cookies and collects no visitor data. See the suggested privacy p
 
 **3ook.com**
 - New 3ook.com Book block and `[3ook_book]` shortcode, with details from the store page and author overrides.
+- The Book block lists the books published under the author's 3ook.com @handle to pick from.
+- New "Book in every post" setting adds a book at the end of every post: the author's latest, or one picked for the post. Each post can turn it on or off in the editor sidebar.
 - Book links carry a `?from=@handle` referral: the author's handle, or the site's.
 - A 3ook.com @handle replaces the Liker ID, for the site and for each author.
 
@@ -543,4 +545,4 @@ The next major plugin version will be the 3ook.com version with new functionalit
 == Upgrade Notice ==
 
 = 5.0.0 =
-The retired LikeCoin button, ISCN badge and Writing NFT widgets are removed and no longer shown. Adds the 3ook.com Book block and referral links.
+The retired LikeCoin button, ISCN badge and Writing NFT widgets are removed and no longer shown. Adds the 3ook.com Book block, a book in every post, and referral links.
