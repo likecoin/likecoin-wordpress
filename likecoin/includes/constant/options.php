@@ -37,4 +37,7 @@ define( 'LC_OPTION_SITE_MONETIZATION_PAYMENT_POINTER', 'site_payment_pointer' );
 define( 'LC_3OOK_OPTION_NAME', 'lc_3ook_options' );
 define( 'LC_OPTION_3OOK_SITE_HANDLE', 'site_handle' );
 define( 'LC_OPTION_3OOK_REFERRAL_ENABLED', 'referral_enabled' );
+define( 'LC_OPTION_3OOK_AUTO_BOOK', 'auto_book_enabled' );
 define( 'LC_USER_3OOK_HANDLE', 'lc_3ook_handle' );
+define( 'LC_POST_3OOK_BOOK', '_likecoin_3ook_book' );
+define( 'LC_POST_3OOK_BOOK_DISPLAY', '_likecoin_3ook_book_display' );

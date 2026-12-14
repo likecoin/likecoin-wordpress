@@ -10,6 +10,8 @@ import {
 import ServerSideRender from '@wordpress/server-side-render';
 import PropTypes from 'prop-types';
 
+import { useAuthorBooks, AuthorBookList } from './author-books';
+
 const ADDRESS_PATTERN = /0x[0-9a-fA-F]{40}/;
 
 /**
@@ -32,6 +34,14 @@ function Edit( { attributes, setAttributes } ) {
 	} = attributes;
 	const blockProps = useBlockProps();
 	const hasBook = ADDRESS_PATTERN.test( url );
+	const authorBooks = useAuthorBooks();
+	const bookList = (
+		<AuthorBookList
+			data={ authorBooks }
+			selected={ url }
+			onSelect={ ( book ) => setAttributes( { url: book.url } ) }
+		/>
+	);
 
 	const urlControl = (
 		<TextControl
@@ -58,6 +68,12 @@ function Edit( { attributes, setAttributes } ) {
 							setAttributes( { showDescription: value } )
 						}
 					/>
+				</PanelBody>
+				<PanelBody
+					title={ __( 'Your books', 'likecoin' ) }
+					initialOpen={ ! hasBook }
+				>
+					{ bookList }
 				</PanelBody>
 				<PanelBody
 					title={ __( 'Override store details', 'likecoin' ) }
@@ -124,7 +140,10 @@ function Edit( { attributes, setAttributes } ) {
 						'likecoin'
 					) }
 				>
-					{ urlControl }
+					<div className="likecoin-3ook-book__setup">
+						{ bookList }
+						{ urlControl }
+					</div>
 				</Placeholder>
 			) }
 		</div>

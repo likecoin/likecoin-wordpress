@@ -20,6 +20,12 @@ Web3Press connects your WordPress site to [3ook.com](https://3ook.com), the dece
 
 Paste a 3ook.com store link into the **3ook.com Book** block, or use the `[3ook_book url="https://3ook.com/store/0x..."]` shortcode, to show the book's cover, title, author, description and price in your post. Details come from the book's store page and refresh daily; you can override any of them.
 
+The block also lists the books published under the author's 3ook.com @handle, so you can pick one with a click.
+
+= A book in every post =
+
+Turn on "Book in every post" in the settings to show a 3ook.com book at the end of every post. Each post can turn it on or off in the **3ook.com Book** panel of the post editor, and pick which of the author's books to show; by default it shows the author's latest book.
+
 = Referral links =
 
 Set your 3ook.com @handle, and every book link carries your referral (`?from=@yourname`), so you earn affiliate commission on the sales your posts bring. Each author can set their own handle in their user profile; the site handle is used otherwise.
@@ -51,6 +57,10 @@ Web3Press is open source. You are welcome to contribute on [GitHub](https://gith
 = Where do the book details come from? =
 
 3ook.com has no public API, so the plugin reads the Open Graph tags of the book's store page from your server and caches them for a day. If the page can't be read, the block shows a plain link to the book, or the details you filled in yourself.
+
+= How does the plugin find an author's books? =
+
+It looks up the author's @handle with the LikeCoin API (api.like.co) to find the wallet that publishes their books, then lists that wallet's books from the LikeCoin indexer (indexer.v3.like.co). Both calls run from your server, only in the editor or when a post shows a book, and the results are cached for hours. No visitor data is sent.
 
 = Which @handle gets the referral? =
 

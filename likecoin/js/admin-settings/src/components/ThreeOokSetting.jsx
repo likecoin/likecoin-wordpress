@@ -19,6 +19,7 @@ import Section from './Section';
 function ThreeOokSetting( _, ref ) {
 	const [ siteHandle, setSiteHandle ] = useState( '' );
 	const [ referralEnabled, setReferralEnabled ] = useState( true );
+	const [ autoBookEnabled, setAutoBookEnabled ] = useState( false );
 
 	useEffect( () => {
 		apiFetch( { path: API_ENDPOINTS.THREE_OOK } )
@@ -28,6 +29,7 @@ function ThreeOokSetting( _, ref ) {
 					data.site_handle ? `@${ data.site_handle }` : ''
 				);
 				setReferralEnabled( data.referral_enabled !== false );
+				setAutoBookEnabled( !! data.auto_book_enabled );
 			} )
 			.catch( () => {} );
 	}, [] );
@@ -37,7 +39,7 @@ function ThreeOokSetting( _, ref ) {
 			apiFetch( {
 				method: 'POST',
 				path: API_ENDPOINTS.THREE_OOK,
-				data: { siteHandle, referralEnabled },
+				data: { siteHandle, referralEnabled, autoBookEnabled },
 			} ),
 	} ) );
 
@@ -82,6 +84,15 @@ function ThreeOokSetting( _, ref ) {
 					title={ __( 'Referral links', 'likecoin' ) }
 					details={ __(
 						'Add ?from=@handle to 3ook.com book links',
+						'likecoin'
+					) }
+				/>
+				<CheckBox
+					checked={ autoBookEnabled }
+					handleCheck={ setAutoBookEnabled }
+					title={ __( 'Book in every post', 'likecoin' ) }
+					details={ __(
+						'Show a 3ook.com book at the end of every post: the one picked for the post, or the author’s latest book. Each post can turn it on or off in the post editor.',
 						'likecoin'
 					) }
 				/>
