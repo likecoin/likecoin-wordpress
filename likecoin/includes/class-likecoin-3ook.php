@@ -362,7 +362,12 @@ class LikeCoin_3ook {
 	 */
 	public static function append_book_to_content( $content ) {
 		$post = get_post();
-		if ( ! $post || 'post' !== $post->post_type || ! is_singular( 'post' ) || ! in_the_loop() || ! is_main_query() ) {
+		// Block themes render the post outside "the loop", so check that this
+		// is the post the page is about instead of using in_the_loop().
+		if ( ! $post || 'post' !== $post->post_type || ! is_singular( 'post' ) || (int) get_queried_object_id() !== (int) $post->ID ) {
+			return $content;
+		}
+		if ( doing_filter( 'get_the_excerpt' ) || doing_filter( 'wp_trim_excerpt' ) ) {
 			return $content;
 		}
 		if ( ! self::is_auto_book_shown( $post ) || has_block( 'likecoin/book-card', $post ) || has_shortcode( $post->post_content, '3ook_book' ) ) {

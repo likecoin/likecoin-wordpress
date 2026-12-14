@@ -108,7 +108,7 @@ function PostBookPanelContent( { Panel: PluginDocumentSettingPanel } ) {
 			{ isShown && (
 				<p className="likecoin-3ook-books__note">
 					{ __(
-						'Not added when the post already has a 3ook.com Book block.',
+						'Added at the end of the published post, not in the editor. Skipped when the post already has a 3ook.com Book block.',
 						'likecoin'
 					) }
 				</p>
