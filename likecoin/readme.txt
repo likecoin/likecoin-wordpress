@@ -30,6 +30,10 @@ Turn on "Book in every post" in the settings to show a 3ook.com book at the end 
 
 Set your 3ook.com @handle, and every book link carries your referral (`?from=@yourname`), so you earn affiliate commission on the sales your posts bring. Each author can set their own handle in their user profile; the site handle is used otherwise.
 
+= Share to social media, word for word =
+
+The **Share** panel in the post editor opens a share kit with the post ready to copy: a Threads thread of posts under 500 characters, an Instagram caption under 2,200, and the whole post as plain text for Facebook. Your words are never rewritten: each piece is cut between sentences, checked against the post, and ends with its link. Nothing is sent anywhere and no account is needed.
+
 = Publish to Internet Archive =
 
 Add your Internet Archive S3 keys, and every post, page or other public post type you publish or update is saved to the Wayback Machine. The result shows in an Internet Archive column in your post lists.
