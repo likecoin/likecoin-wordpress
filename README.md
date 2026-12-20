@@ -12,6 +12,7 @@ Web3Press 5.0 connects WordPress to [3ook.com](https://3ook.com), the decentrali
 
 - **3ook.com Book block** and `[3ook_book url="..."]` shortcode: a book card built from the store page's Open Graph tags, cached for a day, with author overrides.
 - **Referral links:** book links carry `?from=@handle`, using the post author's 3ook.com handle or the site's.
+- **Share panel** in the post editor: the post as a Threads thread, an Instagram caption and plain text for Facebook, cut between sentences and never rewritten.
 - **Publish to Internet Archive** for every public post type, with the result shown in post lists.
 - **Web Monetization** with the `<link rel="monetization">` wallet address tag.
 
@@ -48,6 +49,9 @@ npm run build
 
 # Lint JS and CSS
 npm run lint
+
+# Unit tests
+npm test
 ```
 
 ## PHP Development

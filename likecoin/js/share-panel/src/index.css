@@ -1,0 +1,28 @@
+.likecoin-share__help {
+	color: #757575;
+}
+
+.likecoin-share__piece {
+	border: 1px solid #ddd;
+	border-radius: 2px;
+	margin: 0 0 16px;
+	padding: 12px;
+}
+
+.likecoin-share__piece-head {
+	align-items: center;
+	display: flex;
+	gap: 8px;
+	margin-bottom: 8px;
+}
+
+.likecoin-share__count {
+	color: #757575;
+	flex: 1;
+	font-variant-numeric: tabular-nums;
+}
+
+.likecoin-share__text {
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}

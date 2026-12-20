@@ -135,6 +135,7 @@ final class LikeCoin_Loader {
 	private function load_admin_dependencies() {
 		require_once $this->plugin_path . 'admin/class-likecoin-admin-view.php';
 		require_once $this->plugin_path . 'admin/class-likecoin-admin.php';
+		require_once $this->plugin_path . 'admin/class-likecoin-share.php';
 	}
 
 	/**
@@ -148,6 +149,7 @@ final class LikeCoin_Loader {
 			$this->load_admin_dependencies();
 			$admin = new LikeCoin_Admin( $this->get_plugin_basename() );
 			$admin->init();
+			LikeCoin_Share::init();
 		}
 	}
 

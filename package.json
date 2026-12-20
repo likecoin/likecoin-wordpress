@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev:admin:settings": "wp-scripts start likecoin/js/admin-settings/src/index --output-path=likecoin/assets/js/admin-settings",
-    "build": "npm run build:blocks && npm run build:admin:settings",
+    "build": "npm run build:blocks && npm run build:admin:settings && npm run build:share",
     "build:blocks": "wp-scripts build --webpack-src-dir=likecoin/blocks --output-path=likecoin/assets/blocks",
     "build:admin:settings": "wp-scripts build likecoin/js/admin-settings/src/index --output-path=likecoin/assets/js/admin-settings",
     "lint": "npm run lint:js && npm run lint:style",
@@ -18,7 +18,9 @@
     "lint:style:fix": "npm run lint:style -- --fix",
     "lint:php": "phpcs",
     "format": "wp-scripts format likecoin/js likecoin/blocks",
-    "plugin-zip": "wp-scripts plugin-zip"
+    "plugin-zip": "wp-scripts plugin-zip",
+    "build:share": "wp-scripts build likecoin/js/share-panel/src/index --output-path=likecoin/assets/js/share-panel",
+    "test": "wp-scripts test-unit-js likecoin/js --run"
   },
   "dependencies": {
     "@wordpress/api-fetch": "^8.3.0",
@@ -36,6 +38,9 @@
     "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
-    "@wordpress/scripts": "^37.3.0"
+    "@wordpress/scripts": "^37.3.0",
+    "jsdom": "^29.1.1",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
   }
 }
